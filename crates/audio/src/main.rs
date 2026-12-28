@@ -1,5 +1,9 @@
 //! Diagnóstico local de sesiones y aislamiento de audio de Lumiq.
+#[allow(unsafe_code)]
+mod console;
+mod controls;
 mod isolation;
+mod rules;
 mod spectrum;
 use lumiq_audio::{Audio, Capture, Level, Session};
 use std::{error::Error, time::Duration};
@@ -24,23 +28,23 @@ fn run() -> Result<()> {
         [cmd, n] if cmd == "--fuente-interna" && matches!(n.as_str(), "A" | "B") => {
             isolation::source(&audio, n == "B")
         }
-        [cmd] if cmd == "sesiones" => {
-            println!("Identificador temporal      Volumen  Silencio  Aplicación");
-            for s in audio.sessions()? {
-                let (pid, birth) = s.key();
-                let level = s.level()?;
-                println!(
-                    "{pid}:{birth:<19} {:>4.0}%   {:<8}  {}",
-                    level.gain * 100.0,
-                    if level.muted { "Sí" } else { "No" },
-                    s.path().file_name().unwrap_or_default().to_string_lossy()
-                );
-            }
-            Ok(())
+        [cmd] if cmd == "sesiones" => controls::list(&audio),
+        [cmd, id, channel] if cmd == "asignar" => controls::assign(&audio, id, channel),
+        [cmd, target, level, seconds] if cmd == "ajustar" => {
+            controls::adjust(&audio, target, level, seconds)
         }
+        [cmd, id, seconds] if cmd == "medir" => controls::meter(&audio, id, seconds),
         [] => {
             println!(
-                "Lumiq Audio\n  sesiones       Lista sesiones activas\n  aislamiento    Dos tonos suaves, sin guardar audio"
+                "Lumiq Audio · Diagnóstico local
+  aislamiento                           Prueba con dos tonos suaves
+  sesiones                              Lista aplicaciones activas
+  asignar ID CANAL                      Recuerda el canal del ejecutable
+  ajustar ID|CANAL NIVEL SEGUNDOS       Atenúa o silencia temporalmente
+  medir ID SEGUNDOS                     Mide el proceso y sus descendientes
+
+ID de sesiones usa PID:INICIO. Canales: juego, chat, multimedia, auxiliar, quitar.
+Nivel relativo de 0 a 100 o silencio. Duración de 1 a 60 s. Sin grabar archivos."
             );
             Ok(())
         }

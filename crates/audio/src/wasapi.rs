@@ -191,6 +191,22 @@ impl Session<'_> {
         &self.path
     }
 
+    /// Identidad efímera de una sesión concreta para deduplicar notificaciones.
+    /// El identificador puede contener información privada. No se debe exportar.
+    pub fn instance(&self) -> Result<Vec<u16>> {
+        // SAFETY: Core Audio entrega una cadena terminada en cero asignada con
+        // el asignador COM. Se copia y libera una vez en el mismo apartamento.
+        unsafe {
+            let id = self.control.GetSessionInstanceIdentifier()?;
+            if id.is_null() {
+                return Err(Error::from(E_POINTER));
+            }
+            let value = id.as_wide().to_vec();
+            CoTaskMemFree(Some(id.0.cast()));
+            Ok(value)
+        }
+    }
+
     fn check(&self) -> Result<()> {
         self.process.ensure_alive()?;
         // SAFETY: consulta en el apartamento original sobre una referencia COM viva.
