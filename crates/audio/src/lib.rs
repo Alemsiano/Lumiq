@@ -15,6 +15,18 @@ pub struct Level {
 }
 
 impl Level {
+    /// Sin atenuación adicional.
+    pub const UNITY: Self = Self {
+        gain: 1.0,
+        muted: false,
+    };
+
+    /// Silencio reversible en esta etapa de la mezcla.
+    pub const MUTE: Self = Self {
+        gain: 1.0,
+        muted: true,
+    };
+
     /// Combina factores partiendo siempre del nivel original.
     pub fn mix(self, application: Level, channel: Level) -> Option<Level> {
         let gains = [self.gain, application.gain, channel.gain];
@@ -26,4 +38,36 @@ impl Level {
                 muted: self.muted || application.muted || channel.muted,
             })
     }
+
+    pub(crate) fn restore_unchanged(self, last: Level, current: Level) -> Level {
+        Level {
+            gain: if current.gain == last.gain {
+                self.gain
+            } else {
+                current.gain
+            },
+            muted: if current.muted == last.muted {
+                self.muted
+            } else {
+                current.muted
+            },
+        }
+    }
 }
+
+impl Packet<'_> {
+    /// Ajusta solo la copia para grabación. Sin asignar memoria ni cambiar la escucha.
+    /// Falla en silencio ante ganancia inválida o un paquete sin datos.
+    pub fn recording_frames(&self, level: Level) -> impl Iterator<Item = [i16; 2]> + '_ {
+        let enabled = !level.muted && (0.0..=1.0).contains(&level.gain);
+        let source = self.samples.filter(|_| enabled);
+        (0..self.frames as usize).map(move |i| {
+            source.and_then(|s| s.get(i)).map_or([0, 0], |pair| {
+                pair.map(|v| (f32::from(v) * level.gain).round() as i16)
+            })
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests;

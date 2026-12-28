@@ -258,18 +258,7 @@ impl Session<'_> {
     pub fn restore(&mut self) -> Result<()> {
         if let (Some(original), Some(last)) = (self.original, self.last) {
             let now = self.level()?;
-            let target = Level {
-                gain: if now.gain == last.gain {
-                    original.gain
-                } else {
-                    now.gain
-                },
-                muted: if now.muted == last.muted {
-                    original.muted
-                } else {
-                    now.muted
-                },
-            };
+            let target = original.restore_unchanged(last, now);
             self.write(now, target)?;
             self.original = None;
             self.last = None;
