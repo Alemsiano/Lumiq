@@ -25,6 +25,9 @@ version = "0.0.0"
 [[package]]
 name = "lumiq-engine"
 version = "0.0.0"
+dependencies = [
+ "lumiq-audio",
+]
 
 [[package]]
 name = "lumiq-ipc"
