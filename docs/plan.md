@@ -1,6 +1,6 @@
 # Fase 1 · Decisiones y próximos pasos
 
-**Estado** · Diseño visual y arquitectura de la v1 aprobados. [Fase 2 en curso](fase-2.md). Presupuesto de software y publicación de la v1 de 0 USD.
+**Estado** · Diseño visual y arquitectura de la v1 aprobados. [Fase 2 implementada y validada con dispositivos activos](fase-2-validacion.md). Falta la comprobación de conexión física durante la captura. Presupuesto de software y publicación de la v1 de 0 USD.
 
 ## Decisiones aprobadas para la v1
 

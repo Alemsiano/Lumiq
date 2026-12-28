@@ -1,6 +1,6 @@
 # Fase 2 · Aislamiento y controles de audio
 
-La arquitectura de la v1 y el diseño visual están aprobados. Este primer hito consiste en dos utilidades locales de Rust para Windows 11 x64. No instala controladores, no activa el micrófono, no inyecta código y no mantiene un proceso al cerrar el ensayo.
+**Primer hito de la fase 2.** La [validación posterior de micrófonos, cambios de ruta, rendimiento y sesiones multiproceso](fase-2-validacion.md) amplía estos resultados. El ensayo de aislamiento que se describe aquí no abre el micrófono. Las utilidades de Rust no instalan controladores ni inyectan código.
 
 **Consecuencia para el mezclador** · En la salida probada, la pista de una aplicación ya contiene el ajuste de escucha de Windows. Podemos reducir o silenciar la copia para grabar mientras se sigue oyendo la aplicación. No se puede reconstruir en esa copia una fuente que Windows ya ha silenciado. Indicar esta dependencia en la vista de Escucha. No compensar con ganancia ni abrir una captura global para suplir la pérdida.
 
@@ -65,7 +65,7 @@ Para los comandos siguientes sustituye **ID** por el identificador temporal comp
 
 | Comando de lumiq-audio | Efecto |
 |---|---|
-| `asignar ID juego` | Recuerda la ruta exacta del ejecutable. Canales disponibles para reproducción, juego, chat, multimedia y auxiliar. El micrófono será una entrada separada |
+| `asignar ID juego` | Recuerda la ruta exacta del ejecutable. Canales disponibles para reproducción, juego, chat, multimedia y auxiliar. El micrófono es una entrada separada |
 | `asignar ID quitar` | Retira la asignación. Una asignación nunca autoriza capturar |
 | `ajustar ID 50 10` | Durante diez segundos reduce a la mitad la escucha de las sesiones de ese proceso |
 | `ajustar juego silencio 10` | Silencia temporalmente las sesiones asignadas a Juego, incluidas las nuevas que se detecten durante ese intervalo |
@@ -81,7 +81,7 @@ La observación registra [sesiones nuevas](https://learn.microsoft.com/en-us/win
 
 ### Observador sin captura
 
-El motor de diagnóstico de [b3427be](https://github.com/Alemsiano/Lumiq/commit/b3427be) se inició con `lumiq-engine.exe observar 620` en modo de publicación, sin interfaz ni captura. Tras 10 segundos de estabilización se tomaron 600 muestras a intervalos de un segundo. Se registró una sesión activa al inicio y cero avisos de cambio. Este binario se midió antes de los últimos cambios a la utilidad de consola. La ruta de observación no cambió después.
+El motor de diagnóstico de [b3427be](https://github.com/Alemsiano/Lumiq/commit/b3427be) se inició con `lumiq-engine.exe observar 620` en modo de publicación, sin interfaz ni captura. Tras 10 segundos de estabilización se tomaron 600 muestras a intervalos de un segundo. Se registró una sesión activa al inicio y cero avisos de cambio. Este binario se midió antes de los últimos cambios a la utilidad de consola. Los cambios posteriores del observador se midieron en [la segunda validación](fase-2-validacion.md#rendimiento-del-observador).
 
 | Métrica del proceso | Media | Máximo |
 |---|---:|---:|
@@ -109,10 +109,6 @@ Se emplean [windows-rs](https://github.com/microsoft/windows-rs) y windows-core 
 
 La v1 será gratuita para el proyecto. Sin certificado comercial de Windows y sin controlador propio. Mantener [metadatos de actualización firmados con claves propias](arquitectura.md#privacidad-y-publicación) y las sumas del instalador para la fase 6. No se ha comprado, inscrito ni publicado ningún certificado.
 
-## Qué queda por validar
+## Avances y límites posteriores
 
-- Repetir en salida física identificada, HDMI, Bluetooth y dispositivos virtuales. No extrapolar a todos los juegos ni a software que use modo exclusivo.
-- Probar sesiones multiproceso, altas durante un silencio, cambio de salida, desconexiones, reanudación y fin inesperado. Verificar que no se capture otra fuente y que se recuperen los niveles.
-- Evaluar deriva de reloj bajo carga y en sesiones largas, medición con varios canales, entrada de micrófono con permiso y exclusión de árboles solapados.
-- Ensayar la separación deseada de escucha y grabación en las rutas compatibles. La entrega no promete escucha silenciada con grabación intacta. No se ha alterado el alcance de v1 para ocultar esta limitación.
-- Repetir las pruebas de recursos con el motor final y medir el impacto en un juego. No se han implementado ni medido vídeo, interfaz, DSP completo ni distribución.
+Consultar [el segundo informe](fase-2-validacion.md) para las pruebas multiproceso, micrófonos, cambio de salida, exclusión de árboles superpuestos, dos mezclas y rendimiento. Incluye las comprobaciones manuales pendientes.

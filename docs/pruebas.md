@@ -88,4 +88,4 @@ A 20,64 Mbps, un flujo circular continuo equivale aproximadamente a 9,29 GB de e
 | 6 | Instalar en Windows limpio, cancelar actualización, ensayar firma no válida, interrumpir instalación y restaurar | Rechazo seguro y retorno verificable a la versión anterior sin perder clips |
 | 7 | Probar carga y descarga, suspensión, múltiples clientes y validación con herramientas WDK en máquina de pruebas | Publicar resultados y elegibilidad de certificación antes de distribuir |
 
-El inventario inicial corresponde a la fase 1. La [fase 2](fase-2.md) incorpora dos ejecutables de diagnóstico y las primeras mediciones. Las demás funcionalidades siguen pendientes.
+El inventario inicial corresponde a la fase 1. La [fase 2](fase-2.md) incorpora dos ejecutables de diagnóstico y [mediciones de micrófonos, sesiones y rendimiento](fase-2-validacion.md). Las demás funcionalidades siguen pendientes.

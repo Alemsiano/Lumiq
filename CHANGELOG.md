@@ -2,7 +2,12 @@
 
 ## Sin publicar
 
-### Fase 2 · En curso
+### Fase 2 · Audio básico
+
+- Medición local de micrófonos con indicador de captura y selección fija, predeterminada o automática.
+- Cambio de rutas de Lumiq por eventos y ensayo de ida y vuelta entre dispositivos activos. Pendiente la prueba física de conexión y retirada.
+- Rechazo de capturas solapadas en un mismo motor y de sesiones de control compartidas entre procesos.
+- [Mediciones sobre dos salidas y validación de sesiones multiproceso](docs/fase-2-validacion.md).
 
 - Sesiones de reproducción WASAPI, notificaciones de cambios y captura de un árbol autorizado mediante eventos.
 - Diagnóstico con dos tonos, medidas de aislamiento y pruebas de regresión en Rust.

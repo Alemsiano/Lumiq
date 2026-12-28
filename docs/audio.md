@@ -1,8 +1,8 @@
 # Audio y riesgo de enrutamiento
 
-**Actualización de fase 2** · [Resultados de aislamiento y niveles](fase-2.md). El efecto del volumen y el silencio sobre la captura ya se ha observado en una ruta concreta. La distribución de la v1 se hará sin comprar certificados. Cualquier importe de la sección de firma corresponde exclusivamente al estudio futuro de la v2.
+**Actualización de fase 2** · [Aislamiento y niveles](fase-2.md) y [validación de las mezclas](fase-2-validacion.md). Se midió el efecto del volumen y del silencio en una salida física y otra virtual. La distribución de la v1 se hará sin comprar certificados. Cualquier importe de la sección de firma corresponde exclusivamente al estudio futuro de la v2.
 
-La pregunta que decide la v1 es **qué pasa en la pista de un juego cuando se baja su volumen o se silencia en Windows**. La documentación de captura por proceso delimita los procesos incluidos. Por sí sola no establece que el nivel capturado sea independiente en todos los dispositivos y escenarios. La primera prueba de integración debe resolverlo.
+La pregunta que decide la v1 es **qué pasa en la pista de un juego cuando se baja su volumen o se silencia en Windows**. La documentación de captura por proceso delimita los procesos incluidos. Por sí sola no establece que el nivel capturado sea independiente en todos los dispositivos y escenarios. En las dos salidas probadas el nivel capturado siguió los ajustes de la sesión.
 
 ## Qué se puede ofrecer sin controlador propio
 
