@@ -1,5 +1,5 @@
 //! Motor de diagnóstico en primer plano, sin interfaz gráfica ni adquisición de audio.
-use lumiq_audio::Audio;
+use lumiq_audio::{Audio, Flow, Route, Selection};
 use std::{
     error::Error,
     time::{Duration, Instant},
@@ -16,6 +16,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let audio = Audio::new()?;
     let mut watch = audio.subscribe()?;
+    let mut output = Route::new(Flow::Output, Selection::Latest);
+    output.refresh(&audio.endpoints(Flow::Output)?);
     let end = Instant::now() + Duration::from_secs(secs);
     let mut changes = 0;
     println!(
@@ -27,6 +29,12 @@ fn main() -> Result<(), Box<dyn Error>> {
             break;
         }
         changes += 1;
+        if watch.devices_changed() && output.refresh(&audio.endpoints(Flow::Output)?) {
+            println!(
+                "Nueva ruta local de salida. Disponible: {}",
+                output.selected().is_some()
+            );
+        }
         println!(
             "Cambio {changes}. Sesiones activas: {}",
             audio.sessions()?.len()

@@ -1,29 +1,37 @@
 //! Los callbacks solo encolan un aviso. El propietario reconstruye en su hilo.
 use super::*;
+use std::sync::{
+    Arc,
+    atomic::{AtomicU8, Ordering},
+};
 use windows::core::{BOOL, PCWSTR};
 
+const SESSIONS: u8 = 1;
+const DEVICES: u8 = 2;
+
 #[implement(IAudioSessionNotification, IAudioSessionEvents, IMMNotificationClient)]
-struct Notify(mpsc::SyncSender<()>);
+struct Notify(mpsc::SyncSender<()>, Arc<AtomicU8>);
 impl Notify {
-    fn change(&self) -> Result<()> {
+    fn change(&self, reason: u8) -> Result<()> {
+        self.1.fetch_or(reason, Ordering::Release);
         let _ = self.0.try_send(());
         Ok(())
     }
 }
 impl IAudioSessionNotification_Impl for Notify_Impl {
     fn OnSessionCreated(&self, _: Ref<IAudioSessionControl>) -> Result<()> {
-        self.change()
+        self.change(SESSIONS)
     }
 }
 impl IAudioSessionEvents_Impl for Notify_Impl {
     fn OnStateChanged(&self, _: AudioSessionState) -> Result<()> {
-        self.change()
+        self.change(SESSIONS)
     }
     fn OnSessionDisconnected(&self, _: AudioSessionDisconnectReason) -> Result<()> {
-        self.change()
+        self.change(SESSIONS)
     }
     fn OnSimpleVolumeChanged(&self, _: f32, _: BOOL, _: *const GUID) -> Result<()> {
-        self.change()
+        self.change(0)
     }
     fn OnDisplayNameChanged(&self, _: &PCWSTR, _: *const GUID) -> Result<()> {
         Ok(())
@@ -32,7 +40,7 @@ impl IAudioSessionEvents_Impl for Notify_Impl {
         Ok(())
     }
     fn OnGroupingParamChanged(&self, _: *const GUID, _: *const GUID) -> Result<()> {
-        self.change()
+        self.change(SESSIONS)
     }
     fn OnChannelVolumeChanged(&self, _: u32, _: *const f32, _: u32, _: *const GUID) -> Result<()> {
         Ok(())
@@ -40,16 +48,16 @@ impl IAudioSessionEvents_Impl for Notify_Impl {
 }
 impl IMMNotificationClient_Impl for Notify_Impl {
     fn OnDeviceStateChanged(&self, _: &PCWSTR, _: DEVICE_STATE) -> Result<()> {
-        self.change()
+        self.change(DEVICES)
     }
     fn OnDeviceAdded(&self, _: &PCWSTR) -> Result<()> {
-        self.change()
+        self.change(DEVICES)
     }
     fn OnDeviceRemoved(&self, _: &PCWSTR) -> Result<()> {
-        self.change()
+        self.change(DEVICES)
     }
     fn OnDefaultDeviceChanged(&self, _: EDataFlow, _: ERole, _: &PCWSTR) -> Result<()> {
-        self.change()
+        self.change(DEVICES)
     }
     fn OnPropertyValueChanged(&self, _: &PCWSTR, _: &PROPERTYKEY) -> Result<()> {
         Ok(())
@@ -66,13 +74,16 @@ pub struct Watch<'a> {
     changed: IAudioSessionEvents,
     sessions: Vec<IAudioSessionControl>,
     managers: Vec<IAudioSessionManager2>,
+    reasons: Arc<AtomicU8>,
+    devices_changed: bool,
 }
 
 impl Audio {
     /// Registra avisos de dispositivos y sesiones, incluso sesiones aún inactivas.
     pub fn subscribe(&self) -> Result<Watch<'_>> {
         let (tx, rx) = mpsc::sync_channel(1);
-        let endpoints: IMMNotificationClient = Notify(tx).into();
+        let reasons = Arc::new(AtomicU8::new(0));
+        let endpoints: IMMNotificationClient = Notify(tx, Arc::clone(&reasons)).into();
         let devices = self.devices()?;
         let created = endpoints.cast()?;
         let changed = endpoints.cast()?;
@@ -87,6 +98,8 @@ impl Audio {
             changed,
             sessions: Vec::new(),
             managers: Vec::new(),
+            reasons,
+            devices_changed: false,
         };
         // SAFETY: registrar antes de enumerar. Guardar cada alta para deshacerla
         // en Drop si falla un dispositivo o se abandona la observación.
@@ -116,6 +129,10 @@ impl Audio {
     }
 }
 impl Watch<'_> {
+    /// Indica si el último lote incluyó un cambio de dispositivo o rol.
+    pub fn devices_changed(&self) -> bool {
+        self.devices_changed
+    }
     /// Espera sin sondeo y agrupa ráfagas de cambios durante hasta 30 ms.
     pub fn changed(&mut self, timeout: Duration) -> Result<bool> {
         let start = Instant::now();
@@ -124,8 +141,16 @@ impl Watch<'_> {
                 std::thread::sleep(
                     Duration::from_millis(30).min(timeout.saturating_sub(start.elapsed())),
                 );
-                // Se instala primero el nuevo conjunto para no dejar un hueco entre ambos.
-                *self = self.owner.subscribe()?;
+                let reason = self.reasons.swap(0, Ordering::AcqRel);
+                if reason != 0 {
+                    // Un cambio solo de volumen no necesita renovar todas las suscripciones.
+                    let new = self.owner.subscribe()?;
+                    let pending = self.reasons.load(Ordering::Acquire);
+                    *self = new;
+                    self.devices_changed = (reason | pending) & DEVICES != 0;
+                } else {
+                    self.devices_changed = false;
+                }
                 Ok(true)
             }
             Err(mpsc::RecvTimeoutError::Timeout) => Ok(false),
