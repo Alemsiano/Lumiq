@@ -1,7 +1,7 @@
 //! Utilidades de comprobación. Los nombres e identificadores solo se muestran con dispositivos.
 use crate::{Audio, Capture, Duration, Result, console::Control};
 use lumiq_audio::{Endpoint, Flow, Packet, Route, Selection};
-use std::time::Instant;
+use std::{io::IsTerminal, time::Instant};
 use windows::Win32::Media::Audio::{AUDCLNT_E_DEVICE_INVALIDATED, AUDCLNT_E_RESOURCES_INVALIDATED};
 
 pub fn list(audio: &Audio) -> Result<()> {
@@ -128,6 +128,15 @@ impl Meter {
     }
 }
 
+fn require_indicator(flow: Flow) -> Result<()> {
+    if flow == Flow::Input && !std::io::stderr().is_terminal() {
+        return Err(
+            "Se necesita una terminal visible para indicar la captura del micrófono".into(),
+        );
+    }
+    Ok(())
+}
+
 enum Stream<'a> {
     Mic(Capture<'a>),
     Silent(Box<lumiq_audio::OutputProbe<'a>>),
@@ -192,6 +201,7 @@ pub fn switch_trial(audio: &Audio, first: &str, second: &str) -> Result<()> {
         return Err("Elige dos dispositivos distintos de la misma dirección".into());
     }
     let flow = a.flow;
+    require_indicator(flow)?;
     a.default = true;
     b.default = false;
     let pair = [a, b];
@@ -222,6 +232,7 @@ pub fn switch_trial(audio: &Audio, first: &str, second: &str) -> Result<()> {
 
 pub fn measure(audio: &Audio, flow: Flow, mode: &str, seconds: &str) -> Result<()> {
     let span = duration(seconds, 60)?;
+    require_indicator(flow)?;
     let policy = match mode {
         "sistema" => Selection::Default,
         "nuevo" => Selection::Latest,
