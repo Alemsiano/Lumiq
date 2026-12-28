@@ -7,7 +7,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-lumiq-audio = { path = "../audio" }
+lumiq-audio = { path = "../audio", version = "=0.0.0" }
 
 [lints]
 workspace = true
