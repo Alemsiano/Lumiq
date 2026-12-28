@@ -2,7 +2,19 @@
 
 Mezclador de audio por aplicación y grabador local de clips para Windows 11 x64. Proyecto en Rust con prioridad en el rendimiento durante el juego.
 
-**Fase 1 en revisión.** Este repositorio contiene diseño y preparación del proyecto. Todavía no hay aplicación ejecutable, controlador ni instalador. No captura audio ni vídeo.
+**Fase 2 en curso.** Diseño visual y arquitectura de la v1 aprobados. Hay dos utilidades de consola para probar el audio en Windows 11 x64. La interfaz, la grabación de vídeo y el instalador siguen pendientes. Se prevé distribución gratuita por GitHub, sin controlador propio ni certificados de pago.
+
+## Probar el aislamiento
+
+En Windows 11 x64, con Rust MSVC y una salida de audio disponible, ejecuta en una terminal abierta desde la raíz del proyecto
+
+```powershell
+cargo run --release --locked -p lumiq-audio -- aislamiento
+```
+
+Se oyen dos tonos suaves durante unos cinco segundos. Solo se capturan los dos procesos de prueba, sin micrófono ni archivos de audio. El ensayo se detiene al terminar. Consulta [resultados y comandos de la fase 2](docs/fase-2.md) antes de ajustar aplicaciones reales.
+
+**Límite observado** · Se pueden separar las fuentes, pero en el equipo de pruebas el silencio de una sesión de Windows también suprime su tono en la copia capturada. Mantener la escucha y silenciar solo la copia sí es posible.
 
 [Revisar las siete pantallas](docs/diseno/README.md) · [Consultar el plan de fases](docs/plan.md) · [Ver resultados y pruebas](docs/pruebas.md)
 
@@ -17,10 +29,11 @@ Mezclador de audio por aplicación y grabador local de clips para Windows 11 x64
 
 La versión 1 utilizará los controles que ofrece Windows. Los grupos de aplicaciones no aparecerán como dispositivos virtuales. La separación de audio por proceso en Windows 10 22H2 queda fuera del mínimo documentado por Microsoft.
 
-## Investigar antes de implementar
+## Documentación técnica
 
-| Documento | Decisión pendiente |
+| Documento | Contenido |
 |---|---|
+| [Ensayo de fase 2](docs/fase-2.md) | Cómo reproducir la prueba de dos procesos y entender las mediciones |
 | [Enrutamiento de audio y firma](docs/audio.md) | Qué sucede en la pista al silenciar una aplicación y qué requiere la v2 |
 | [Arquitectura](docs/arquitectura.md) | Cómo separar procesos, mantener fotogramas en GPU y guardar cinco pistas |
 | [Interfaz nativa](docs/interfaz.md) | Cómo comparar egui, iced y Slint con las mismas escenas |

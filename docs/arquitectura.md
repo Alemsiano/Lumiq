@@ -1,6 +1,6 @@
 # Arquitectura propuesta para Lumiq
 
-**Decisión pendiente de aprobación.** El objetivo es minimizar la interferencia con el juego. Las rutas siguientes son hipótesis de diseño. Solo se ha compilado la estructura. Las pruebas con dispositivos son condiciones para aceptar cada ruta.
+**Arquitectura de la v1 aprobada.** Priorizar el rendimiento durante el juego y mantener el proyecto personal sin costes obligatorios. El primer ensayo de audio está en la [fase 2](fase-2.md). Las rutas de vídeo y de interfaz siguen pendientes de implementación.
 
 ## Procesos y límites
 
@@ -39,7 +39,7 @@ Cerrar la ventana terminará el proceso gráfico, liberará texturas y cancelar�
 | `ui` | Ventanas, accesibilidad, paleta, asistentes y edición | Proceso que puede desaparecer entre órdenes |
 | `updater` | Comprobar versión, firma, consentimiento y reversión | Ejecución puntual fuera de la captura |
 
-Los nueve miembros son bibliotecas vacías con documentación. Los binarios se definirán en su fase. Las dependencias se incorporarán cuando haya pruebas para justificarlas.
+Se han reservado nueve miembros. Audio y motor incorporan las primeras utilidades de diagnóstico de la fase 2. Cada dependencia requiere una validación de licencia y coste.
 
 ## Comunicación y fallos
 
@@ -70,8 +70,8 @@ Los nueve miembros son bibliotecas vacías con documentación. Los binarios se d
 
 Configuración y catálogo por usuario. El nombre del juego, asignaciones, clips y diagnósticos se quedan en el equipo. Sin red en captura. La comprobación de versiones será una excepción explícita y desactivable, con petición mínima a GitHub, sin identificadores del equipo. Explicar que el servidor recibe los datos normales de una conexión.
 
-En fase 6, las etiquetas estables `vX.Y.Z` validadas dispararán un flujo separado. Compilar desde el lockfile, repetir pruebas y auditorías, comprobar tamaño, inventario de licencias y secretos, firmar instalador y manifiesto, generar sumas SHA-256 y publicar en GitHub Releases. Separar permisos de lectura, firma y publicación. Impedir la publicación de artefactos sin verificar. La firma Authenticode de la aplicación y la certificación de un controlador son gestiones distintas. Consultar [opciones de firma de aplicaciones](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options) antes de cotizar.
+En fase 6, validar las etiquetas estables `vX.Y.Z`, compilar desde el lockfile y repetir pruebas, auditorías, comprobación de tamaño, licencias y secretos. Distribuir por [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) un instalador Win32, sumas SHA-256 y metadatos de versión firmados con claves propias. Separar permisos de lectura, firma y publicación. No se requiere un certificado Authenticode comercial para la distribución directa prevista. [Windows puede mostrar una advertencia de SmartScreen o bloquear un ejecutable sin firma de editor](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options). Comunicarlo sin sugerir deshabilitar protecciones. La política de controladores de kernel es independiente.
 
-El actualizador verificará la autenticidad del manifiesto con una biblioteca mantenida y una raíz de confianza incluida, versión, arquitectura, longitud y hash. Comprobará además [firma de Windows y editor esperado](https://learn.microsoft.com/en-us/windows/win32/seccrypto/example-c-program--verifying-the-signature-of-a-pe-file). Rechazar sustituciones, versiones antiguas no solicitadas, firmas inválidas y metadatos caducados. Pedir permiso, esperar al fin de la captura, conservar instalador previo verificado y copia local de configuración compatible. Probar interrupción y reversión explícita. La suma por sí sola no autentica al editor.
+**Verificación de actualizaciones sin pagos.** Evaluar una implementación mantenida de [The Update Framework](https://theupdateframework.github.io/specification/latest/) en Rust. Incluir raíz pública de confianza en la aplicación y conservar las claves privadas fuera del repositorio. Comprobar firmas de metadatos, expiración, versión, plataforma, longitud y hash del instalador antes de pedir permiso. Rechazar metadatos caducados o alterados y retrocesos no solicitados. Separar el primer canal de confianza de la suma publicada junto al instalador. Una firma del proyecto no crea reputación SmartScreen. Esperar al fin de la captura, conservar la versión anterior verificada y una copia de la configuración, y probar la reversión. No se ha generado ninguna clave ni implementado el actualizador en esta fase.
 
-El flujo de publicación se habilitará cuando haya instalador y firma probados. La fase 1 solo habilita la [validación en Windows](../.github/workflows/windows.yml). Ninguna etiqueta ni publicación de binarios forma parte del diseño.
+Habilitar el flujo de publicación tras probar la instalación y la verificación de actualizaciones. La [validación en Windows](../.github/workflows/windows.yml) funciona por separado. Sin etiquetas ni distribución de binarios durante estos ensayos.

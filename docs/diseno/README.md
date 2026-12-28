@@ -1,6 +1,6 @@
 # Propuesta visual de Lumiq
 
-Estas siete láminas son **maquetas estáticas para aprobación**. Las escenas de Costa Sur son ilustraciones generadas de un juego ficticio. No son capturas del equipo. Niveles, tiempos, controles y atajos ilustran estados posibles. No hay un framework seleccionado ni una interfaz ejecutable.
+Estas siete láminas son **maquetas estáticas aprobadas**. Las escenas de Costa Sur son ilustraciones generadas de un juego ficticio. No son capturas del equipo. Niveles, tiempos, controles y atajos ilustran estados posibles. No hay un framework seleccionado ni una interfaz ejecutable.
 
 [Inicio](#inicio) · [Mezclador](#mezclador) · [Clips](#clips) · [Editor](#editor) · [Ajustes](#ajustes) · [Primer uso](#primer-uso) · [Avisos](#avisos)
 

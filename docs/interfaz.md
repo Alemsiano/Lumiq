@@ -1,6 +1,6 @@
 # Comparación de interfaz nativa
 
-**Estado de la decisión** · Comparación documental. La implementación de prototipos queda pendiente de la aprobación del [diseño de las pantallas](diseno/README.md) y del inicio de la fase de interfaz. No hay resultados de FPS, RAM ni CPU de un framework en Lumiq. Ninguno está integrado.
+**Estado de la decisión** · Comparación documental. El [diseño de las pantallas](diseno/README.md) está aprobado. Los prototipos quedan para el inicio de la fase de interfaz. No hay resultados de FPS, RAM ni CPU de un framework en Lumiq. Ninguno está integrado.
 
 | Candidato | Licencias y encaje | Ventaja a contrastar | Prueba que puede descartarlo |
 |---|---|---|---|

@@ -18,7 +18,7 @@ cargo deny --locked check
 cargo doc --workspace --no-deps --locked
 ```
 
-Los crates de la fase 1 solo contienen documentación. El arnés de pruebas debe terminar sin fallos y con **cero pruebas funcionales**. Para verificar el entorno de compilación, comprueba que Cargo enumera los nueve miembros y que el enlazador MSVC genera los ejecutables de prueba. La primera auditoría descarga avisos de RustSec y puede requerir acceso a la red.
+Comprueba que Cargo enumera nueve miembros. Las pruebas normales usan datos sintéticos y no abren dispositivos de audio. Para el ensayo optativo en Windows consulta la [guía de fase 2](docs/fase-2.md). No lo ejecutes sin una salida autorizada. La auditoría de RustSec puede requerir red.
 
 ## Criterios de revisión
 
@@ -27,4 +27,4 @@ Los crates de la fase 1 solo contienen documentación. El arnés de pruebas debe
 - Incluye pruebas de regresión, medidas reproducibles y lista de pruebas manuales pendientes. No presentes resultados de una simulación como mediciones sobre un juego.
 - Ningún volcado, credencial, correo personal, ruta de usuario, identificador del dispositivo, partida o grabación privada en código, informes, capturas ni metadatos. Configura una dirección noreply para Git. Inspecciona los archivos en preparación y todos los commits salientes antes de cada envío.
 - Ejecuta [Gitleaks](https://github.com/gitleaks/gitleaks) con `gitleaks git --redact` sobre el historial local. Inspecciona también la salida de `git diff --cached --check` y el contenido real de los binarios que vayas a distribuir. No envíes secretos a un servicio externo.
-- No crees etiquetas de versión durante la fase de diseño. Una versión exige instalador firmado, comprobación de integridad, reversión probada y consentimiento del usuario.
+- No crees etiquetas de versión durante el desarrollo del diagnóstico. Una publicación exige comprobación de integridad, metadatos de actualización firmados por el proyecto y reversión probada. Las instalaciones requieren consentimiento. Mantener una ruta de distribución gratuita sin certificado de pago.

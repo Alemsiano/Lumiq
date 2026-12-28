@@ -62,7 +62,7 @@ A 20,64 Mbps, un flujo circular continuo equivale aproximadamente a 9,29 GB de e
 | Juego | Pérdida de FPS < 5 % | Escena repetible sin motor, con motor inactivo y con captura. Registrar también los peores tiempos de cuadro |
 | Procesamiento de audio | Latencia añadida < 20 ms | Misma ruta física, señal de referencia y comparación con DSP desactivado. Medir cadena completa |
 | Interfaz | RAM < 150 MB, CPU sin interacción < 1 %, animación ≥ 60 FPS | [Ensayo de frameworks](interfaz.md), con datos en reposo y señal continua por separado |
-| Instalador | < 30 MB | Medir el artefacto firmado final en bytes, incluidos los recursos que se distribuyan |
+| Instalador | < 30 MB | Medir el artefacto final en bytes, incluidos los recursos que se distribuyan |
 
 ### Cómo evitar resultados engañosos
 
@@ -88,4 +88,4 @@ A 20,64 Mbps, un flujo circular continuo equivale aproximadamente a 9,29 GB de e
 | 6 | Instalar en Windows limpio, cancelar actualización, ensayar firma no válida, interrumpir instalación y restaurar | Rechazo seguro y retorno verificable a la versión anterior sin perder clips |
 | 7 | Probar carga y descarga, suspensión, múltiples clientes y validación con herramientas WDK en máquina de pruebas | Publicar resultados y elegibilidad de certificación antes de distribuir |
 
-Aún no existe una aplicación que permita realizar estas pruebas manuales. Hoy se puede comprobar el workspace, repetir la auditoría y revisar las maquetas.
+El inventario inicial corresponde a la fase 1. La [fase 2](fase-2.md) incorpora dos ejecutables de diagnóstico y las primeras mediciones. Las demás funcionalidades siguen pendientes.

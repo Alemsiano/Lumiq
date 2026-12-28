@@ -1,13 +1,13 @@
 # Fase 1 · Decisiones y próximos pasos
 
-**Estado** · Entrega de investigación y diseño a revisión. Ninguna fase de implementación se inicia sin aprobación. Los [resultados](pruebas.md) se limitan a la infraestructura y a comprobaciones estáticas.
+**Estado** · Diseño visual y arquitectura de la v1 aprobados. [Fase 2 en curso](fase-2.md). Presupuesto de software y publicación de la v1 de 0 USD.
 
-## Decisiones propuestas para aprobar
+## Decisiones aprobadas para la v1
 
 1. Windows 11 x64 como objetivo principal. Evaluar Windows 10 22H2 únicamente en modalidades que se puedan verificar sin degradar el diseño.
 2. V1 sin controlador. Mezclar copias por árbol de procesos para la grabación y usar sesiones de Windows para la escucha. La primera prueba valida el aislamiento, en particular el comportamiento al silenciar. Ver [audio y firma](audio.md).
 3. Motor de usuario separado de la interfaz, tubería local y captura GPU con paquetes codificados. Probar la ruta común de Windows antes de asumir el coste de integrar SDK específicos. Ver [arquitectura](arquitectura.md).
-4. Probar las [siete maquetas](diseno/README.md) en prototipos nativos equivalentes después de la aprobación visual. Seleccionar tecnología por coste medido y accesibilidad según el [protocolo de interfaz](interfaz.md).
+4. Probar las [siete maquetas](diseno/README.md) en prototipos nativos equivalentes en la fase 4. Seleccionar tecnología por coste medido y accesibilidad según el [protocolo de interfaz](interfaz.md).
 5. Entregas pequeñas, local primero, sin telemetría. La [integración continua](../.github/workflows/windows.yml) valida el proyecto en Windows. Publicación y verificación del instalador se incorporan en la fase 6.
 
 ## Hitos y condiciones de salida
@@ -35,6 +35,6 @@ En todas las fases con software se requiere compilación, formato, Clippy, prueb
 | Presión de memoria y disco | Bitrate variable, varias instantáneas o cuota agotada | Limitar retención, mostrar consumo real y opción de disco. Fallar con aviso sin tocar clips previos |
 | Interfaz demasiado costosa | Repaints en reposo, RAM o GPU fuera de objetivo | Comparar backends, ajustar caché y suscripciones. No desarrollar un renderizador nuevo sin mediciones |
 | Dependencia o códec con condiciones imprevistas | Licencia nueva, SDK restringido, coste de uso o distribución | Revisar avisos, opciones FFI y condiciones legales por separado. Detener integración o publicación afectada |
-| Firma y compatibilidad del kernel | Falta de entidad, EV, soporte WDK o prueba HLK | Mantener el driver fuera de v1, cotizar y pedir aprobación en v2 |
+| Firma y compatibilidad del kernel | Falta de entidad, EV, soporte WDK o prueba HLK | Mantener el controlador fuera de v1. La investigación de la v2 no autoriza ningún gasto |
 
 Cada componente propio que sustituya una opción existente necesitará un registro con problema reproducible, opciones consideradas, configuración de prueba, datos comparables, diferencia obtenida y coste de mantenimiento. No hay una excepción concedida en esta fase.
