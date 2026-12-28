@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="940" viewBox="0 0 1440 940" font-family="Segoe UI, sans-serif">
+<title>Lumiq · Clips</title>
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0.85" y2="1">
+<stop stop-color="#2B3A52"/>
+<stop offset="1" stop-color="#172134"/>
+</linearGradient>
+<linearGradient id="logo">
+<stop stop-color="#74DCC6"/>
+<stop offset="1" stop-color="#84AFFF"/>
+</linearGradient>
+<linearGradient id="fade">
+<stop stop-color="#0E1B2C" stop-opacity=".98"/>
+<stop offset=".36" stop-color="#0F1C2B" stop-opacity=".89"/>
+<stop offset=".76" stop-color="#0A1120" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="under" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#FFB983" stop-opacity=".31"/>
+<stop offset="1" stop-color="#FFB983" stop-opacity=".015"/>
+</linearGradient>
+<radialGradient id="a0">
+<stop stop-color="#245E6B" stop-opacity=".82"/>
+<stop offset="1" stop-color="#245E6B" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a1">
+<stop stop-color="#433464" stop-opacity=".82"/>
+<stop offset="1" stop-color="#433464" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a2">
+<stop stop-color="#274257" stop-opacity=".82"/>
+<stop offset="1" stop-color="#274257" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="1440" height="940" rx="0" fill="#0C1422" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g opacity="0.86">
+<circle cx="400" cy="-140" r="765" fill="url(#a0)" opacity="1"/>
+<circle cx="1410" cy="454" r="710" fill="url(#a1)" opacity="1"/>
+<circle cx="369" cy="936" r="597" fill="url(#a2)" opacity="1"/>
+</g>
+<rect x="0" y="0" width="218" height="940" rx="0" fill="#0B1421" fill-opacity="0.79" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<path d="M218 0L218 940" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<g transform="translate(30 38) scale(1)">
+<path d="M2 14V25Q2 31 8 31H15M11 6V21M20 1V26Q20 31 26 31H29M29 11V21" stroke="url(#logo)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.4" opacity="1" fill="none"/>
+<text x="46" y="27" font-size="30" fill="#F4F8FF" font-weight="700" text-anchor="start">Lumiq</text>
+</g>
+<rect x="18" y="115" width="182" height="42" rx="11" fill="#CDDAFE" fill-opacity="0.055" stroke="#CDDAFE" stroke-opacity="0.18" stroke-width="1"/>
+<g transform="translate(30.5 126.5) scale(0.7916666666666666)">
+<path d="M17.5 10.5a7 7 0 1 1-14 0a7 7 0 1 1 14 0M16 16L21 21" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="57" y="141" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">Buscar</text>
+<text x="187" y="141" font-size="14" fill="#B8C7DB" font-weight="600" text-anchor="end">Ctrl K</text>
+<g transform="translate(33 204) scale(0.9166666666666666)">
+<path d="M3 10L12 3L21 10V21H15V14H9V21H3Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="221" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Inicio</text>
+<g transform="translate(33 263) scale(0.9166666666666666)">
+<path d="M5 3V9M5 14V21M12 3V13M12 18V21M19 3V6M19 11V21M2 9H8V13H2ZM9 13H15V17H9ZM16 6H22V10H16Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="280" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Mezclador</text>
+<rect x="15" y="309" width="188" height="48" rx="11" fill="#7CE9D5" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="15" y="321" width="3" height="24" rx="1.5" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(33 322) scale(0.9166666666666666)">
+<path d="M3 5Q3 3 5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19ZM9 8L16 12L9 16Z" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="339" font-size="18" fill="#7CE9D5" font-weight="600" text-anchor="start">Clips</text>
+<g transform="translate(33 381) scale(0.9166666666666666)">
+<path d="M10 2H14L15 5L18 5L21 9L19 12L21 15L18 19L15 19L14 22H10L9 19L6 19L3 15L5 12L3 9L6 5H9ZM16 12a4 4 0 1 1 -8 0a4 4 0 1 1 8 0" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="398" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Ajustes</text>
+<text x="25" y="703" font-size="14" fill="#B8C7DB" font-weight="600" text-anchor="start">Perfil de juego</text>
+<rect x="18" y="719" width="182" height="60" rx="12" fill="#CDDAFE" fill-opacity="0.06" stroke="#CDDAFE" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="clip1">
+<rect x="29" y="730" width="38" height="38" rx="8" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip1)">
+<image x="13.987152034261243" y="729.8779443254818" width="136.05139186295503" height="76.5695931477516" xlink:href="costa.png" />
+</g>
+<text x="77" y="754" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="start">Costa Sur</text>
+<g transform="translate(169.5 739.5) scale(0.7916666666666666)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M22 805L195 805" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<circle cx="32" cy="840" r="6" fill="#FF8B90" opacity="1"/>
+<text x="48" y="846" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="start">Capturando</text>
+<text x="26" y="873" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">Búfer de 60 s</text>
+<text x="26" y="901" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">1080p   ·   60 FPS</text>
+<text x="260" y="93" font-size="36" fill="#F4F8FF" font-weight="650" text-anchor="start">Clips</text>
+<path d="M1292 24h13M1346 19h10v10h-10ZM1398 19l11 11m-11 0l11 -11" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" opacity="1" fill="none"/>
+<rect x="1182" y="60" width="214" height="44" rx="11" fill="#CDDAFE" fill-opacity="0.07" stroke="#CDDAFE" stroke-opacity="0.21" stroke-width="1"/>
+<g transform="translate(1196 72) scale(0.8333333333333334)">
+<path d="M3 5H10L13 8H21V20H3Z" stroke="#F4F8FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1300" y="87.7" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="middle">Abrir carpeta</text>
+<rect x="260" y="132" width="257" height="42" rx="10" fill="#0E1929" fill-opacity="0.74" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="275" y="158.5" font-size="16" fill="#F4F8FF" font-weight="500" text-anchor="start">Todos los juegos</text>
+<g transform="translate(487 144) scale(0.75)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<rect x="535" y="132" width="216" height="42" rx="10" fill="#0E1929" fill-opacity="0.74" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="550" y="158.5" font-size="16" fill="#F4F8FF" font-weight="500" text-anchor="start">Más recientes</text>
+<g transform="translate(721 144) scale(0.75)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<rect x="771" y="132" width="156" height="42" rx="11" fill="#CDDAFE" fill-opacity="0.07" stroke="#CDDAFE" stroke-opacity="0.21" stroke-width="1"/>
+<g transform="translate(785 143) scale(0.8333333333333334)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#F4F8FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="860" y="158.7" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="middle">Favoritos</text>
+<rect x="1298" y="132" width="98" height="42" rx="10" fill="#0E1929" fill-opacity="0.7" stroke="#CDDAFE" stroke-opacity="0.16" stroke-width="1"/>
+<rect x="1302" y="136" width="44" height="34" rx="8" fill="#7CE9D5" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1313.5 142.5) scale(0.875)">
+<path d="M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<g transform="translate(1359.5 142.5) scale(0.875)">
+<path d="M4 6H20M4 12H20M4 18H20" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="260" y="224" font-size="23" fill="#F4F8FF" font-weight="600" text-anchor="start">Costa Sur</text>
+<text x="385" y="224" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">4 clips</text>
+<path d="M457 218L1396 218" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<clipPath id="clip2">
+<rect x="260" y="250" width="556" height="237" rx="15" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip2)">
+<image x="258.9987995198079" y="211.64525810324128" width="1116.0048019207684" height="628.0864345738296" xlink:href="costa.png" />
+</g>
+<rect x="260" y="250" width="556" height="237" rx="15" fill="none" fill-opacity="1" stroke="#7CE9D5" stroke-opacity="1" stroke-width="2.5"/>
+<rect x="732" y="438" width="69" height="31" rx="8" fill="#0C1422" fill-opacity="0.89" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="767" y="459" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">01:00</text>
+<text x="260" y="522" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Curva al atardecer</text>
+<text x="260" y="552" font-size="15.5" fill="#B8C7DB" font-weight="400" text-anchor="start">Hoy, 18:45    ·    1080p    ·    60 FPS</text>
+<g transform="translate(741.5 516.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<circle cx="791" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="798" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="805" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<rect x="260" y="250" width="556" height="237" rx="15" fill="#0C1422" fill-opacity="0.24" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<circle cx="538" cy="360" r="32" fill="#0E1929" opacity="0.77"/>
+<g transform="translate(526 346) scale(1.1666666666666667)">
+<path d="M6 4L20 12L6 20Z" stroke="#F4F8FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="#F4F8FF"/>
+</g>
+<rect x="277" y="460" width="424" height="5" rx="2" fill="#F4F8FF" fill-opacity="0.55" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="277" y="460" width="147" height="5" rx="2" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<circle cx="424" cy="462" r="6" fill="#7CE9D5" opacity="1"/>
+<rect x="277" y="421" width="60" height="29" rx="7" fill="#0E1929" fill-opacity="0.82" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="307" y="441" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">00:21</text>
+<rect x="680" y="264" width="119" height="42" rx="11" fill="#0E1929" fill-opacity="0.9" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(697 276) scale(0.75)">
+<path d="M9 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8L21 20M8 16L21 4" stroke="#F4F8FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="726" y="291" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="start">Editar</text>
+<clipPath id="clip3">
+<rect x="840" y="250" width="556" height="237" rx="15" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip3)">
+<image x="280.9963985594237" y="211.64525810324128" width="1116.0048019207684" height="628.0864345738296" xlink:href="costa.png" />
+</g>
+<rect x="840" y="250" width="556" height="237" rx="15" fill="none" fill-opacity="1" stroke="#CDDAFE" stroke-opacity="0.18" stroke-width="1"/>
+<rect x="1312" y="438" width="69" height="31" rx="8" fill="#0C1422" fill-opacity="0.89" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="1347" y="459" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">01:00</text>
+<text x="840" y="522" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Salida del túnel</text>
+<text x="840" y="552" font-size="15.5" fill="#B8C7DB" font-weight="400" text-anchor="start">Hoy, 18:42    ·    1080p    ·    60 FPS</text>
+<g transform="translate(1321.5 516.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<circle cx="1371" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="1378" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="1385" cy="527" r="1.9" fill="#B8C7DB" opacity="1"/>
+<clipPath id="clip4">
+<rect x="260" y="587" width="556" height="237" rx="15" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip4)">
+<image x="258.9987995198079" y="234.93577430972385" width="1116.0048019207684" height="628.0864345738296" xlink:href="costa.png" />
+</g>
+<rect x="260" y="587" width="556" height="237" rx="15" fill="none" fill-opacity="1" stroke="#CDDAFE" stroke-opacity="0.18" stroke-width="1"/>
+<rect x="732" y="775" width="69" height="31" rx="8" fill="#0C1422" fill-opacity="0.89" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="767" y="796" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">00:30</text>
+<text x="260" y="859" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Derrape en el bosque</text>
+<text x="260" y="889" font-size="15.5" fill="#B8C7DB" font-weight="400" text-anchor="start">Ayer, 23:02    ·    1080p    ·    60 FPS</text>
+<g transform="translate(741.5 853.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#FFB983" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<circle cx="791" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="798" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="805" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+<clipPath id="clip5">
+<rect x="840" y="587" width="556" height="237" rx="15" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip5)">
+<image x="280.9963985594237" y="234.93577430972385" width="1116.0048019207684" height="628.0864345738296" xlink:href="costa.png" />
+</g>
+<rect x="840" y="587" width="556" height="237" rx="15" fill="none" fill-opacity="1" stroke="#CDDAFE" stroke-opacity="0.18" stroke-width="1"/>
+<rect x="1312" y="775" width="69" height="31" rx="8" fill="#0C1422" fill-opacity="0.89" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="1347" y="796" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">00:45</text>
+<text x="840" y="859" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Luces de medianoche</text>
+<text x="840" y="889" font-size="15.5" fill="#B8C7DB" font-weight="400" text-anchor="start">Ayer, 22:56    ·    1080p    ·    60 FPS</text>
+<g transform="translate(1321.5 853.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<circle cx="1371" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="1378" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+<circle cx="1385" cy="864" r="1.9" fill="#B8C7DB" opacity="1"/>
+</svg>

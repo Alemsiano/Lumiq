@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="940" viewBox="0 0 1440 940" font-family="Segoe UI, sans-serif">
+<title>Lumiq · Primer uso</title>
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0.85" y2="1">
+<stop stop-color="#2B3A52"/>
+<stop offset="1" stop-color="#172134"/>
+</linearGradient>
+<linearGradient id="logo">
+<stop stop-color="#74DCC6"/>
+<stop offset="1" stop-color="#84AFFF"/>
+</linearGradient>
+<linearGradient id="fade">
+<stop stop-color="#0E1B2C" stop-opacity=".98"/>
+<stop offset=".36" stop-color="#0F1C2B" stop-opacity=".89"/>
+<stop offset=".76" stop-color="#0A1120" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="under" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#FFB983" stop-opacity=".31"/>
+<stop offset="1" stop-color="#FFB983" stop-opacity=".015"/>
+</linearGradient>
+<radialGradient id="a0">
+<stop stop-color="#245E6B" stop-opacity=".82"/>
+<stop offset="1" stop-color="#245E6B" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a1">
+<stop stop-color="#433464" stop-opacity=".82"/>
+<stop offset="1" stop-color="#433464" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a2">
+<stop stop-color="#274257" stop-opacity=".82"/>
+<stop offset="1" stop-color="#274257" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="1440" height="940" rx="0" fill="#0C1422" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g opacity="0.86">
+<circle cx="400" cy="-140" r="765" fill="url(#a0)" opacity="1"/>
+<circle cx="1410" cy="454" r="710" fill="url(#a1)" opacity="1"/>
+<circle cx="369" cy="936" r="597" fill="url(#a2)" opacity="1"/>
+</g>
+<g transform="translate(67 53) scale(1)">
+<path d="M2 14V25Q2 31 8 31H15M11 6V21M20 1V26Q20 31 26 31H29M29 11V21" stroke="url(#logo)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.4" opacity="1" fill="none"/>
+<text x="46" y="27" font-size="30" fill="#F4F8FF" font-weight="700" text-anchor="start">Lumiq</text>
+</g>
+<path d="M1292 24h13M1346 19h10v10h-10ZM1398 19l11 11m-11 0l11 -11" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" opacity="1" fill="none"/>
+<rect x="119" y="161" width="1202" height="634" rx="26" fill="#020716" fill-opacity="0.145" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="119" y="155" width="1202" height="634" rx="26" fill="url(#glass)" fill-opacity="0.75" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<clipPath id="clip1">
+<rect x="119" y="155" width="447" height="634" rx="26" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip1)">
+<image x="-224.97751605995722" y="152.96359743040682" width="2269.910064239829" height="1277.5032119914347" xlink:href="costa.png" />
+</g>
+<rect x="119" y="155" width="447" height="634" rx="26" fill="#0C1422" fill-opacity="0.2" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="119" y="155" width="447" height="634" rx="26" fill="none" fill-opacity="1" stroke="#CDDAFE" stroke-opacity="0.24" stroke-width="1"/>
+<rect x="142" y="640" width="401" height="125" rx="15" fill="#0C1422" fill-opacity="0.89" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<g transform="translate(161 663) scale(1.0833333333333333)">
+<path d="M12 2L21 6V11Q20 18 12 22Q4 18 3 11V6ZM8 12L11 15L16 9" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="201" y="682" font-size="19" fill="#F4F8FF" font-weight="600" text-anchor="start">Tú eliges qué se graba</text>
+<text x="161" y="714" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">La captura está apagada. Podrás activarla</text>
+<text x="161" y="738" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">desde Inicio al terminar la configuración.</text>
+<text x="621" y="223" font-size="16" fill="#7CE9D5" font-weight="600" text-anchor="start">Paso 1 de 3</text>
+<rect x="764" y="214" width="154" height="5" rx="2" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="929" y="214" width="154" height="5" rx="2" fill="#CDDAFE" fill-opacity="0.16" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1094" y="214" width="154" height="5" rx="2" fill="#CDDAFE" fill-opacity="0.16" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="620" y="298" font-size="35" fill="#F4F8FF" font-weight="600" text-anchor="start">Elige las fuentes de audio</text>
+<text x="621" y="341" font-size="18" fill="#B8C7DB" font-weight="400" text-anchor="start">Las nuevas aplicaciones quedarán fuera de tus clips hasta que</text>
+<text x="621" y="367" font-size="18" fill="#B8C7DB" font-weight="400" text-anchor="start">las asignes a un canal.</text>
+<rect x="621" y="409" width="50" height="50" rx="13" fill="#70E8CE" fill-opacity="0.12" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(633.5 421.5) scale(1.0416666666666667)">
+<path d="M8 6H16Q20 6 21 12L22 17Q22 22 17 17L15 15H9L6 18Q1 21 2 16L3 11Q4 6 8 6ZM6 11H10M8 9V13M15 12h.2M18 10h.2" stroke="#70E8CE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="690" y="430" font-size="17" fill="#F4F8FF" font-weight="600" text-anchor="start">Juego</text>
+<text x="690" y="454" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">Costa Sur</text>
+<rect x="1032" y="412" width="214" height="46" rx="10" fill="#0E1929" fill-opacity="0.74" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="1047" y="440.5" font-size="16" fill="#F4F8FF" font-weight="500" text-anchor="start">Juego</text>
+<g transform="translate(1216 426) scale(0.75)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M621 479L1247 479" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<rect x="621" y="495" width="50" height="50" rx="13" fill="#85BCFF" fill-opacity="0.12" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(633.5 507.5) scale(1.0416666666666667)">
+<path d="M4 18L3 22L9 20Q21 22 21 12Q21 3 12 3Q3 3 3 12Q3 16 4 18ZM8 10H16M8 14H13" stroke="#85BCFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="690" y="516" font-size="17" fill="#F4F8FF" font-weight="600" text-anchor="start">Chat</text>
+<text x="690" y="540" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">Voz de equipo</text>
+<rect x="1032" y="498" width="214" height="46" rx="10" fill="#0E1929" fill-opacity="0.74" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="1047" y="526.5" font-size="16" fill="#F4F8FF" font-weight="500" text-anchor="start">Excluir</text>
+<g transform="translate(1216 512) scale(0.75)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M621 565L1247 565" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<rect x="621" y="581" width="50" height="50" rx="13" fill="#FFB983" fill-opacity="0.12" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(633.5 593.5) scale(1.0416666666666667)">
+<path d="M8 6A4 4 0 0 1 16 6V11A4 4 0 0 1 8 11ZM5 11a7 7 0 0 0 14 0M12 18V22M9 22H15" stroke="#FFB983" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="690" y="602" font-size="17" fill="#F4F8FF" font-weight="600" text-anchor="start">Micrófono</text>
+<text x="690" y="626" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">Micrófono USB</text>
+<rect x="1032" y="584" width="214" height="46" rx="10" fill="#0E1929" fill-opacity="0.74" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="1047" y="612.5" font-size="16" fill="#F4F8FF" font-weight="500" text-anchor="start">Excluir</text>
+<g transform="translate(1216 598) scale(0.75)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M621 651L1247 651" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<text x="621" y="728" font-size="16" fill="#B8C7DB" font-weight="600" text-anchor="start">Configurar más tarde</text>
+<rect x="1057" y="697" width="189" height="49" rx="11" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="0.21" stroke-width="1"/>
+<g transform="translate(1071 711.5) scale(0.8333333333333334)">
+<path d="M4 12H20M14 6L20 12L14 18" stroke="#0C2025" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1162.5" y="727.2" font-size="16" fill="#0C2025" font-weight="600" text-anchor="middle">Continuar</text>
+<g transform="translate(515.5 844.5) scale(0.875)">
+<path d="M12 2L21 6V11Q20 18 12 22Q4 18 3 11V6ZM8 12L11 15L16 9" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="549" y="861" font-size="17" fill="#B8C7DB" font-weight="400" text-anchor="start">Tus clips y perfiles se guardan en este equipo.</text>
+</svg>

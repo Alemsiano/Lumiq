@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="940" viewBox="0 0 1440 940" font-family="Segoe UI, sans-serif">
+<title>Lumiq · Inicio</title>
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="0.85" y2="1">
+<stop stop-color="#2B3A52"/>
+<stop offset="1" stop-color="#172134"/>
+</linearGradient>
+<linearGradient id="logo">
+<stop stop-color="#74DCC6"/>
+<stop offset="1" stop-color="#84AFFF"/>
+</linearGradient>
+<linearGradient id="fade">
+<stop stop-color="#0E1B2C" stop-opacity=".98"/>
+<stop offset=".36" stop-color="#0F1C2B" stop-opacity=".89"/>
+<stop offset=".76" stop-color="#0A1120" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="under" x1="0" x2="0" y1="0" y2="1">
+<stop stop-color="#FFB983" stop-opacity=".31"/>
+<stop offset="1" stop-color="#FFB983" stop-opacity=".015"/>
+</linearGradient>
+<radialGradient id="a0">
+<stop stop-color="#245E6B" stop-opacity=".82"/>
+<stop offset="1" stop-color="#245E6B" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a1">
+<stop stop-color="#433464" stop-opacity=".82"/>
+<stop offset="1" stop-color="#433464" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="a2">
+<stop stop-color="#274257" stop-opacity=".82"/>
+<stop offset="1" stop-color="#274257" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect x="0" y="0" width="1440" height="940" rx="0" fill="#0C1422" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g opacity="0.86">
+<circle cx="400" cy="-140" r="765" fill="url(#a0)" opacity="1"/>
+<circle cx="1410" cy="454" r="710" fill="url(#a1)" opacity="1"/>
+<circle cx="369" cy="936" r="597" fill="url(#a2)" opacity="1"/>
+</g>
+<rect x="0" y="0" width="218" height="940" rx="0" fill="#0B1421" fill-opacity="0.79" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<path d="M218 0L218 940" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<g transform="translate(30 38) scale(1)">
+<path d="M2 14V25Q2 31 8 31H15M11 6V21M20 1V26Q20 31 26 31H29M29 11V21" stroke="url(#logo)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.4" opacity="1" fill="none"/>
+<text x="46" y="27" font-size="30" fill="#F4F8FF" font-weight="700" text-anchor="start">Lumiq</text>
+</g>
+<rect x="18" y="115" width="182" height="42" rx="11" fill="#CDDAFE" fill-opacity="0.055" stroke="#CDDAFE" stroke-opacity="0.18" stroke-width="1"/>
+<g transform="translate(30.5 126.5) scale(0.7916666666666666)">
+<path d="M17.5 10.5a7 7 0 1 1-14 0a7 7 0 1 1 14 0M16 16L21 21" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="57" y="141" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">Buscar</text>
+<text x="187" y="141" font-size="14" fill="#B8C7DB" font-weight="600" text-anchor="end">Ctrl K</text>
+<rect x="15" y="191" width="188" height="48" rx="11" fill="#7CE9D5" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="15" y="203" width="3" height="24" rx="1.5" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(33 204) scale(0.9166666666666666)">
+<path d="M3 10L12 3L21 10V21H15V14H9V21H3Z" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="221" font-size="18" fill="#7CE9D5" font-weight="600" text-anchor="start">Inicio</text>
+<g transform="translate(33 263) scale(0.9166666666666666)">
+<path d="M5 3V9M5 14V21M12 3V13M12 18V21M19 3V6M19 11V21M2 9H8V13H2ZM9 13H15V17H9ZM16 6H22V10H16Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="280" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Mezclador</text>
+<g transform="translate(33 322) scale(0.9166666666666666)">
+<path d="M3 5Q3 3 5 3H19Q21 3 21 5V19Q21 21 19 21H5Q3 21 3 19ZM9 8L16 12L9 16Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="339" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Clips</text>
+<g transform="translate(33 381) scale(0.9166666666666666)">
+<path d="M10 2H14L15 5L18 5L21 9L19 12L21 15L18 19L15 19L14 22H10L9 19L6 19L3 15L5 12L3 9L6 5H9ZM16 12a4 4 0 1 1 -8 0a4 4 0 1 1 8 0" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="70" y="398" font-size="18" fill="#F4F8FF" font-weight="450" text-anchor="start">Ajustes</text>
+<text x="25" y="703" font-size="14" fill="#B8C7DB" font-weight="600" text-anchor="start">Perfil de juego</text>
+<rect x="18" y="719" width="182" height="60" rx="12" fill="#CDDAFE" fill-opacity="0.06" stroke="#CDDAFE" stroke-opacity="0.12" stroke-width="1"/>
+<clipPath id="clip1">
+<rect x="29" y="730" width="38" height="38" rx="8" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip1)">
+<image x="13.987152034261243" y="729.8779443254818" width="136.05139186295503" height="76.5695931477516" xlink:href="costa.png" />
+</g>
+<text x="77" y="754" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="start">Costa Sur</text>
+<g transform="translate(169.5 739.5) scale(0.7916666666666666)">
+<path d="M6 9L12 15L18 9" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M22 805L195 805" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<circle cx="32" cy="840" r="6" fill="#FF8B90" opacity="1"/>
+<text x="48" y="846" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="start">Capturando</text>
+<text x="26" y="873" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">Búfer de 60 s</text>
+<text x="26" y="901" font-size="15" fill="#B8C7DB" font-weight="400" text-anchor="start">1080p   ·   60 FPS</text>
+<text x="260" y="93" font-size="36" fill="#F4F8FF" font-weight="650" text-anchor="start">Inicio</text>
+<path d="M1292 24h13M1346 19h10v10h-10ZM1398 19l11 11m-11 0l11 -11" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45" opacity="1" fill="none"/>
+<g transform="translate(1159.5 74.5) scale(0.875)">
+<path d="M12 2L21 6V11Q20 18 12 22Q4 18 3 11V6ZM8 12L11 15L16 9" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1190" y="91" font-size="16" fill="#B8C7DB" font-weight="500" text-anchor="start">Solo en este dispositivo</text>
+<rect x="260" y="139" width="1136" height="370" rx="22" fill="#020716" fill-opacity="0.145" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="260" y="133" width="1136" height="370" rx="22" fill="url(#glass)" fill-opacity="0.75" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<clipPath id="clip2">
+<rect x="479" y="133" width="917" height="370" rx="22" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip2)">
+<image x="477.34873949579827" y="59.302521008403346" width="1840.605042016807" height="1035.8907563025211" xlink:href="costa.png" />
+</g>
+<rect x="260" y="133" width="1136" height="370" rx="22" fill="url(#fade)" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="260" y="133" width="1136" height="370" rx="22" fill="none" fill-opacity="1" stroke="#CDDAFE" stroke-opacity="0.23" stroke-width="1"/>
+<circle cx="306" cy="188" r="6" fill="#FF8B90" opacity="1"/>
+<text x="323" y="194" font-size="17" fill="#F4F8FF" font-weight="600" text-anchor="start">Búfer activo</text>
+<text x="299" y="268" font-size="53" fill="#F4F8FF" font-weight="650" text-anchor="start">Costa Sur</text>
+<text x="301" y="312" font-size="18" fill="#F4F8FF" font-weight="500" text-anchor="start">Últimos 60 s    ·    1080p    ·    60 FPS    ·    H.264</text>
+<rect x="300" y="359" width="243" height="54" rx="11" fill="#7CE9D5" fill-opacity="1" stroke="none" stroke-opacity="0.21" stroke-width="1"/>
+<g transform="translate(314 376) scale(0.8333333333333334)">
+<path d="M12 3V15M7 10L12 15L17 10M4 15V20H20V15" stroke="#0C2025" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="432.5" y="391.7" font-size="16" fill="#0C2025" font-weight="600" text-anchor="middle">Guardar clip    F8</text>
+<rect x="558" y="359" width="245" height="54" rx="11" fill="#CDDAFE" fill-opacity="0.07" stroke="#CDDAFE" stroke-opacity="0.21" stroke-width="1"/>
+<text x="680.5" y="391.7" font-size="16" fill="#F4F8FF" font-weight="600" text-anchor="middle">Grabar sesión    F9</text>
+<text x="302" y="466" font-size="16" fill="#7CE9D5" font-weight="600" text-anchor="start">Pausar captura</text>
+<g transform="translate(429 451) scale(0.75)">
+<path d="M4 12H20M14 6L20 12L14 18" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="260" y="565" font-size="25" fill="#F4F8FF" font-weight="600" text-anchor="start">Clips recientes</text>
+<text x="968" y="564" font-size="16" fill="#7CE9D5" font-weight="600" text-anchor="end">Ver todos</text>
+<g transform="translate(980 549) scale(0.75)">
+<path d="M4 12H20M14 6L20 12L14 18" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<clipPath id="clip3">
+<rect x="260" y="594" width="359" height="202" rx="14" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip3)">
+<image x="-102.91541755888647" y="593.3511777301927" width="723.220556745182" height="407.02783725910064" xlink:href="costa.png" />
+</g>
+<rect x="538" y="751" width="68" height="31" rx="8" fill="#0C1422" fill-opacity="0.9" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="572" y="772" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">01:00</text>
+<text x="260" y="834" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Salida del túnel</text>
+<text x="260" y="864" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">Costa Sur    ·    Hoy, 18:42</text>
+<g transform="translate(592.5 823.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<clipPath id="clip4">
+<rect x="639" y="594" width="359" height="202" rx="14" fill="#fff" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+</clipPath>
+<g clip-path="url(#clip4)">
+<image x="276.0845824411135" y="390.05353319057815" width="723.220556745182" height="407.02783725910064" xlink:href="costa.png" />
+</g>
+<rect x="917" y="751" width="68" height="31" rx="8" fill="#0C1422" fill-opacity="0.9" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<text x="951" y="772" font-size="15" fill="#F4F8FF" font-weight="600" text-anchor="middle">00:45</text>
+<text x="639" y="834" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Luces de medianoche</text>
+<text x="639" y="864" font-size="16" fill="#B8C7DB" font-weight="400" text-anchor="start">Costa Sur    ·    Ayer, 22:56</text>
+<g transform="translate(971.5 823.5) scale(0.875)">
+<path d="M12 2L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<rect x="1027" y="539" width="369" height="363" rx="19" fill="#020716" fill-opacity="0.145" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1027" y="533" width="369" height="363" rx="19" fill="url(#glass)" fill-opacity="0.75" stroke="#CDDAFE" stroke-opacity="0.22" stroke-width="1"/>
+<text x="1053" y="575" font-size="20" fill="#F4F8FF" font-weight="600" text-anchor="start">Mezcla de grabación</text>
+<g transform="translate(1054 604) scale(0.8333333333333334)">
+<path d="M8 6H16Q20 6 21 12L22 17Q22 22 17 17L15 15H9L6 18Q1 21 2 16L3 11Q4 6 8 6ZM6 11H10M8 9V13M15 12h.2M18 10h.2" stroke="#70E8CE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1086" y="620" font-size="15.5" fill="#F4F8FF" font-weight="500" text-anchor="start">Juego</text>
+<rect x="1183" y="610" width="148" height="7" rx="3.5" fill="#CDDAFE" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1183" y="610" width="108" height="7" rx="3.5" fill="#70E8CE" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1349.5 604.5) scale(0.7916666666666666)">
+<path d="M3 9V15H7L13 20V4L7 9ZM16 8Q20 12 16 16M19 5Q26 12 19 19" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<g transform="translate(1054 648) scale(0.8333333333333334)">
+<path d="M4 18L3 22L9 20Q21 22 21 12Q21 3 12 3Q3 3 3 12Q3 16 4 18ZM8 10H16M8 14H13" stroke="#85BCFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1086" y="664" font-size="15.5" fill="#F4F8FF" font-weight="500" text-anchor="start">Chat</text>
+<rect x="1183" y="654" width="148" height="7" rx="3.5" fill="#CDDAFE" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1183" y="654" width="83" height="7" rx="3.5" fill="#85BCFF" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1349.5 648.5) scale(0.7916666666666666)">
+<path d="M3 9V15H7L13 20V4L7 9ZM16 8Q20 12 16 16M19 5Q26 12 19 19" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<g transform="translate(1054 692) scale(0.8333333333333334)">
+<path d="M9 17V6L20 3V15M9 17a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0M20 15a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0" stroke="#C4ACFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1086" y="708" font-size="15.5" fill="#F4F8FF" font-weight="500" text-anchor="start">Multimedia</text>
+<rect x="1183" y="698" width="148" height="7" rx="3.5" fill="#CDDAFE" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1183" y="698" width="43" height="7" rx="3.5" fill="#C4ACFF" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1349.5 692.5) scale(0.7916666666666666)">
+<path d="M3 9V15H7L13 20V4L7 9ZM16 8Q20 12 16 16M19 5Q26 12 19 19" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<g transform="translate(1054 736) scale(0.8333333333333334)">
+<path d="M8 6A4 4 0 0 1 16 6V11A4 4 0 0 1 8 11ZM5 11a7 7 0 0 0 14 0M12 18V22M9 22H15" stroke="#FFB983" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1086" y="752" font-size="15.5" fill="#F4F8FF" font-weight="500" text-anchor="start">Micrófono</text>
+<rect x="1183" y="742" width="148" height="7" rx="3.5" fill="#CDDAFE" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<rect x="1183" y="742" width="121" height="7" rx="3.5" fill="#FFB983" fill-opacity="1" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1349.5 736.5) scale(0.7916666666666666)">
+<path d="M3 9V15H7L13 20V4L7 9ZM16 8Q20 12 16 16M19 5Q26 12 19 19" stroke="#B8C7DB" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<g transform="translate(1054 780) scale(0.8333333333333334)">
+<path d="M2 10V14M7 6V18M12 2V22M17 8V16M22 10V14" stroke="#F391B3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<text x="1086" y="796" font-size="15.5" fill="#F4F8FF" font-weight="500" text-anchor="start">Auxiliar</text>
+<rect x="1183" y="786" width="148" height="7" rx="3.5" fill="#CDDAFE" fill-opacity="0.13" stroke="none" stroke-opacity="1" stroke-width="1"/>
+<g transform="translate(1349.5 780.5) scale(0.7916666666666666)">
+<path d="M3 9V15H7L13 20V4L7 9ZM17 10L22 15M22 10L17 15" stroke="#FF8B90" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+<path d="M1052 823L1371 823" stroke="#CDDAFE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" opacity="0.16" fill="none"/>
+<text x="1054" y="866" font-size="16" fill="#7CE9D5" font-weight="600" text-anchor="start">Abrir mezclador</text>
+<g transform="translate(1351.5 848.5) scale(0.875)">
+<path d="M4 12H20M14 6L20 12L14 18" stroke="#7CE9D5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" opacity="1" fill="none"/>
+</g>
+</svg>
