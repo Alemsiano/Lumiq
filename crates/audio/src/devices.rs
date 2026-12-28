@@ -228,6 +228,7 @@ pub fn measure(audio: &Audio, flow: Flow, mode: &str, seconds: &str) -> Result<(
         id => Selection::Fixed(id.to_owned()),
     };
     let changes = audio.device_events()?;
+    let fixed = matches!(policy, Selection::Fixed(_));
     let mut route = Route::new(flow, policy);
     let cancel = Control::install()?;
     let mut stream = None;
@@ -251,7 +252,7 @@ pub fn measure(audio: &Audio, flow: Flow, mode: &str, seconds: &str) -> Result<(
             }
             if stream.is_none() {
                 let Some(id) = route.selected() else {
-                    if segments == 0 {
+                    if segments == 0 && fixed {
                         return Err("No hay ningún dispositivo apto para esta ruta".into());
                     }
                     eprintln!("Dispositivo ausente. Flujo en pausa.");

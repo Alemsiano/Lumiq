@@ -62,6 +62,23 @@ impl Handle {
     }
 }
 
+// Puede desaparecer una salida entre EnumAudioEndpoints y Activate.
+// Omitir solo invalidaciones conocidas. Los demás errores siguen siendo visibles.
+fn available<T>(result: Result<T>) -> Result<Option<T>> {
+    match result {
+        Ok(value) => Ok(Some(value)),
+        Err(e)
+            if matches!(
+                e.code(),
+                AUDCLNT_E_DEVICE_INVALIDATED | AUDCLNT_E_RESOURCES_INVALIDATED
+            ) =>
+        {
+            Ok(None)
+        }
+        Err(e) => Err(e),
+    }
+}
+
 impl Audio {
     /// Inicializa COM MTA. Crear antes de enumerar o iniciar un flujo.
     pub fn new() -> Result<Self> {
@@ -89,10 +106,21 @@ impl Audio {
                 .devices()?
                 .EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE)?;
             for i in 0..devices.GetCount()? {
-                let device = devices.Item(i)?;
-                let manager: IAudioSessionManager2 = device.Activate(CLSCTX_ALL, None)?;
-                let list = manager.GetSessionEnumerator()?;
-                for j in 0..list.GetCount()? {
+                let Some(manager) = available(
+                    devices
+                        .Item(i)?
+                        .Activate::<IAudioSessionManager2>(CLSCTX_ALL, None),
+                )?
+                else {
+                    continue;
+                };
+                let Some(list) = available(manager.GetSessionEnumerator())? else {
+                    continue;
+                };
+                let Some(count) = available(list.GetCount())? else {
+                    continue;
+                };
+                for j in 0..count {
                     let Ok(session) = list.GetSession(j).and_then(|s| self.session(s)) else {
                         continue;
                     };
@@ -308,3 +336,24 @@ const PCM: WAVEFORMATEX = WAVEFORMATEX {
     wBitsPerSample: 16,
     cbSize: 0,
 };
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn only_currently_invalidated_endpoints_can_be_skipped() {
+        for code in [
+            AUDCLNT_E_DEVICE_INVALIDATED,
+            AUDCLNT_E_RESOURCES_INVALIDATED,
+        ] {
+            assert!(available::<()>(Err(Error::from(code))).unwrap().is_none());
+        }
+        assert_eq!(
+            available::<()>(Err(Error::from(E_ACCESSDENIED)))
+                .unwrap_err()
+                .code(),
+            E_ACCESSDENIED
+        );
+        assert_eq!(available(Ok(23)).unwrap(), Some(23));
+    }
+}

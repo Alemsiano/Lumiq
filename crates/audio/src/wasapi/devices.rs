@@ -130,13 +130,9 @@ impl Audio {
     /// Registra primero el callback para que la primera enumeración no deje huecos.
     pub fn device_events(&self) -> Result<DeviceEvents<'_>> {
         let devices = self.devices()?;
-        // SAFETY: evento anónimo de reinicio automático. El handle creado
-        // correctamente pasa a un único propietario compartido con el callback.
-        let event = unsafe {
-            let raw = CreateEventW(None, false, false, None)?;
-            Arc::new(OwnedHandle::from_raw_handle(raw.0))
-        };
-        let callback: IMMNotificationClient = DeviceChange(Arc::clone(&event)).into();
+        let change = DeviceChange::new()?;
+        let event = Arc::clone(&change.0);
+        let callback: IMMNotificationClient = change.into();
         // SAFETY: la suscripción retiene callback hasta la baja en Drop.
         unsafe {
             devices.RegisterEndpointNotificationCallback(&callback)?;
@@ -153,6 +149,15 @@ impl Audio {
 #[implement(IMMNotificationClient)]
 struct DeviceChange(Arc<OwnedHandle>);
 impl DeviceChange {
+    fn new() -> Result<Self> {
+        // SAFETY: evento anónimo de reinicio automático. El handle creado
+        // correctamente pasa a un único propietario compartido con el callback.
+        unsafe {
+            let raw = CreateEventW(None, false, false, None)?;
+            Ok(Self(Arc::new(OwnedHandle::from_raw_handle(raw.0))))
+        }
+    }
+
     fn signal(&self) -> Result<()> {
         // SAFETY: el Arc mantiene el evento vivo. No se bloquea el hilo de Windows.
         unsafe { SetEvent(HANDLE(self.0.as_raw_handle())) }
@@ -211,6 +216,46 @@ impl Drop for DeviceEvents<'_> {
             let _ = self
                 .devices
                 .UnregisterEndpointNotificationCallback(&self.callback);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn com_notifications_wake_once_per_burst_and_ignore_other_roles() {
+        let _audio = Audio::new().unwrap();
+        let change = DeviceChange::new().unwrap();
+        let event = Arc::clone(&change.0);
+        let callback: IMMNotificationClient = change.into();
+        let id = HSTRING::from("prueba");
+        // SAFETY: interfaz COM propia y argumentos válidos. El evento sigue
+        // vivo en este hilo. No se registra ni cambia un endpoint del sistema.
+        unsafe {
+            let signalled =
+                || WaitForSingleObject(HANDLE(event.as_raw_handle()), 0) == WAIT_OBJECT_0;
+            callback
+                .OnDefaultDeviceChanged(eCapture, eCommunications, &id)
+                .unwrap();
+            assert!(!signalled());
+            callback.OnDeviceAdded(&id).unwrap();
+            callback
+                .OnDeviceStateChanged(&id, DEVICE_STATE_ACTIVE)
+                .unwrap();
+            assert!(signalled());
+            assert!(!signalled());
+            callback
+                .OnDeviceStateChanged(&id, DEVICE_STATE_UNPLUGGED)
+                .unwrap();
+            assert!(signalled());
+            callback.OnDeviceRemoved(&id).unwrap();
+            assert!(signalled());
+            callback
+                .OnDefaultDeviceChanged(eRender, eMultimedia, PCWSTR::null())
+                .unwrap();
+            assert!(signalled());
         }
     }
 }

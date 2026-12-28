@@ -108,11 +108,26 @@ impl Audio {
                 .devices
                 .EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE)?;
             for i in 0..devices.GetCount()? {
-                let manager: IAudioSessionManager2 = devices.Item(i)?.Activate(CLSCTX_ALL, None)?;
-                manager.RegisterSessionNotification(&watch.created)?;
+                let Some(manager) = available(
+                    devices
+                        .Item(i)?
+                        .Activate::<IAudioSessionManager2>(CLSCTX_ALL, None),
+                )?
+                else {
+                    continue;
+                };
+                if available(manager.RegisterSessionNotification(&watch.created))?.is_none() {
+                    continue;
+                }
                 watch.managers.push(manager);
-                let list = watch.managers.last().unwrap().GetSessionEnumerator()?;
-                for j in 0..list.GetCount()? {
+                let Some(list) = available(watch.managers.last().unwrap().GetSessionEnumerator())?
+                else {
+                    continue;
+                };
+                let Some(count) = available(list.GetCount())? else {
+                    continue;
+                };
+                for j in 0..count {
                     let Ok(session) = list.GetSession(j) else {
                         continue;
                     };
