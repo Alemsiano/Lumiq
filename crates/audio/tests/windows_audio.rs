@@ -17,6 +17,7 @@ use std::{
 
 const CLI: &str = env!("CARGO_BIN_EXE_lumiq-audio");
 const SOURCE: &str = "LUMIQ_TEST_SOURCE_B";
+static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 struct Helper(Child);
 impl Drop for Helper {
@@ -77,6 +78,7 @@ fn windows_sessions() {
         source_b(&audio);
         return;
     }
+    let _serial = SERIAL.lock().unwrap();
     let path = std::env::temp_dir().join(format!("lumiq-integration-{}", std::process::id()));
     std::fs::create_dir(&path).unwrap();
     let dir = Folder(path);
@@ -159,4 +161,80 @@ fn windows_sessions() {
         "No se puede reutilizar una fuente finalizada"
     );
     drop(b);
+}
+
+fn tones(stream: &mut Capture<'_>) -> [f64; 2] {
+    let stream = std::slice::from_mut(stream);
+    Capture::read_for(stream, Duration::from_millis(180), |_, _| {}).unwrap();
+    let mut window = Window::default();
+    Capture::read_for(stream, Duration::from_millis(640), |_, p| window.add(p)).unwrap();
+    let r = window.finish();
+    println!(
+        "500 Hz {:.1} dBFS · 1000 Hz {:.1} dBFS · {} cuadros · saltos {} · reloj {}",
+        db(r.tone[0]),
+        db(r.tone[1]),
+        r.frames,
+        r.gaps,
+        r.errors
+    );
+    assert!(r.valid());
+    r.tone
+}
+
+#[test]
+#[ignore = "Requiere una salida activa. Captura un árbol temporal con padre e hijo audibles"]
+fn windows_process_tree() {
+    let _serial = SERIAL.lock().unwrap();
+    let audio = Audio::new().unwrap();
+    let mut watch = audio.subscribe().unwrap();
+    let stop = Arc::new(AtomicBool::new(false));
+    let quit = stop.clone();
+    let sender = std::thread::spawn(move || {
+        Audio::new()
+            .unwrap()
+            .probe_tone(false, &quit, || {})
+            .unwrap();
+    });
+    let parent = wait_session(&audio, &mut watch, std::process::id());
+    println!("CAPTURA ACTIVA · Solo el proceso de prueba y sus descendientes.");
+    let mut root = parent.capture_tree().unwrap();
+    assert!(parent.capture_tree().is_err());
+    let before = tones(&mut root);
+    assert!(before[0] > 0.001 && before[1] < before[0] * 0.01);
+    let child = Helper(
+        Command::new(CLI)
+            .args(["--fuente-interna", "B"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::null())
+            .spawn()
+            .unwrap(),
+    );
+    let child_session = wait_session(&audio, &mut watch, child.0.id());
+    assert!(
+        child_session.capture_tree().is_err(),
+        "No sumar al hijo dos veces"
+    );
+    let both = tones(&mut root);
+    assert!(db(both[0] / before[0]).abs() < 1.0 && both[1] > 0.001);
+    drop(root);
+    let mut only_child = child_session.capture_tree().unwrap();
+    assert!(
+        parent.capture_tree().is_err(),
+        "El orden de apertura no cambia el solapamiento"
+    );
+    let isolated = tones(&mut only_child);
+    assert!(isolated[0] < before[0] * 0.01 && db(isolated[1] / both[1]).abs() < 1.0);
+    drop(child);
+    let ended = Capture::read_for(
+        std::slice::from_mut(&mut only_child),
+        Duration::from_millis(200),
+        |_, _| {},
+    );
+    assert!(ended.is_err());
+    drop(only_child);
+    let after = tones(&mut parent.capture_tree().unwrap());
+    assert!(db(after[0] / before[0]).abs() < 1.0 && after[1] < both[1] * 0.01);
+    stop.store(true, Ordering::Relaxed);
+    sender.join().unwrap();
+    println!("Captura finalizada. Sin doble asignación ni continuidad después del cierre.");
 }

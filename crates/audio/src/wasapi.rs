@@ -23,13 +23,17 @@ use windows::{
 mod capture;
 mod devices;
 mod render;
+mod tree;
 mod watch;
 pub use capture::{Capture, Packet};
 pub use devices::{DeviceEvents, Endpoint, Flow};
 pub use watch::Watch;
 
 /// Apartamento COM del hilo de audio. No se puede enviar a otro hilo.
-pub struct Audio(PhantomData<Rc<()>>);
+pub struct Audio {
+    apartment: PhantomData<Rc<()>>,
+    roots: std::cell::RefCell<Vec<u32>>,
+}
 
 struct Handle(HANDLE);
 impl Drop for Handle {
@@ -62,7 +66,10 @@ impl Audio {
     pub fn new() -> Result<Self> {
         // SAFETY: COM se equilibra en Drop en este mismo hilo, también con S_FALSE.
         unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok()? };
-        Ok(Self(PhantomData))
+        Ok(Self {
+            apartment: PhantomData,
+            roots: Default::default(),
+        })
     }
 
     fn devices(&self) -> Result<IMMDeviceEnumerator> {

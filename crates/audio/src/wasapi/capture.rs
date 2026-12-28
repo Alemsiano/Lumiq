@@ -81,6 +81,7 @@ pub struct Capture<'a> {
     client: IAudioClient,
     event: Handle,
     process: Option<Handle>,
+    _reservation: Option<tree::Root<'a>>,
 }
 
 impl<'a> Session<'a> {
@@ -91,6 +92,7 @@ impl<'a> Session<'a> {
         // SAFETY: duplicamos la vigilancia del PID sin acceso al contenido del proceso.
         let process = Handle(unsafe { OpenProcess(PROCESS_SYNCHRONIZE, false, self.pid)? });
         self.process.ensure_alive()?;
+        let root = self._audio.reserve(self.pid)?;
         let event = Handle::event()?;
         let client = activate(self.pid)?;
         let flags = AUDCLNT_STREAMFLAGS_LOOPBACK | AUDCLNT_STREAMFLAGS_EVENTCALLBACK;
@@ -110,6 +112,7 @@ impl<'a> Session<'a> {
             client,
             event,
             process: Some(process),
+            _reservation: Some(root),
         })
     }
 }
@@ -145,6 +148,7 @@ impl Audio {
             client,
             event,
             process: None,
+            _reservation: None,
         })
     }
 }
