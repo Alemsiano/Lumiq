@@ -3,7 +3,9 @@
 
 #[allow(unsafe_code)]
 mod wasapi;
-pub use wasapi::{Audio, Capture, Packet, Session, Watch};
+pub use wasapi::{Audio, Capture, DeviceEvents, Endpoint, Flow, Packet, Session, Watch};
+mod routing;
+pub use routing::{Route, Selection};
 
 /// Nivel lineal de escucha y silencio, independientes entre sí.
 #[derive(Debug, Clone, Copy, PartialEq)]

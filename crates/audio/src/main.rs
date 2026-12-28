@@ -2,6 +2,7 @@
 #[allow(unsafe_code)]
 mod console;
 mod controls;
+mod devices;
 mod isolation;
 mod rules;
 mod spectrum;
@@ -25,6 +26,9 @@ fn run() -> Result<()> {
     let audio = Audio::new()?;
     match args.as_slice() {
         [cmd] if cmd == "aislamiento" => isolation::run(&audio),
+        [cmd] if cmd == "dispositivos" => devices::list(&audio),
+        [cmd, seconds] if cmd == "vigilar" => devices::watch(&audio, seconds),
+        [cmd, mode, seconds] if cmd == "microfono" => devices::measure(&audio, mode, seconds),
         [cmd, n] if cmd == "--fuente-interna" && matches!(n.as_str(), "A" | "B") => {
             isolation::source(&audio, n == "B")
         }
@@ -38,11 +42,15 @@ fn run() -> Result<()> {
             println!(
                 "Lumiq Audio · Diagnóstico local
   aislamiento                           Prueba con dos tonos suaves
+  dispositivos                          Muestra entradas y salidas locales
+  vigilar SEGUNDOS                      Detecta conexiones, sin capturar audio
+  microfono ORIGEN SEGUNDOS             Mide el micrófono sin guardar audio
   sesiones                              Lista aplicaciones activas
   asignar ID CANAL                      Recuerda el canal del ejecutable
   ajustar ID|CANAL NIVEL SEGUNDOS       Atenúa o silencia temporalmente
   medir ID SEGUNDOS                     Mide el proceso y sus descendientes
 
+ORIGEN admite el ID de entrada, sistema (predeterminado) o nuevo (cambio automático).
 ID de sesiones usa PID:INICIO. Canales: juego, chat, multimedia, auxiliar, quitar.
 Nivel relativo de 0 a 100 o silencio. Duración de 1 a 60 s. Sin grabar archivos."
             );

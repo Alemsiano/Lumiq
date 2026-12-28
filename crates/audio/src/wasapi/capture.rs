@@ -74,13 +74,13 @@ pub struct Packet<'a> {
     pub discontinuity: bool,
 }
 
-/// Solo captura del proceso autorizado y sus descendientes. Sin captura global de respaldo.
+/// Captura de una entrada autorizada o de un árbol, sin mezcla global de respaldo.
 pub struct Capture<'a> {
     _audio: &'a Audio,
     reader: IAudioCaptureClient,
     client: IAudioClient,
     event: Handle,
-    process: Handle,
+    process: Option<Handle>,
 }
 
 impl<'a> Session<'a> {
@@ -109,7 +109,42 @@ impl<'a> Session<'a> {
             reader,
             client,
             event,
-            process,
+            process: Some(process),
+        })
+    }
+}
+
+impl Audio {
+    /// Abre exclusivamente la entrada elegida. El llamador presenta el indicador
+    /// de captura y obtiene consentimiento antes de invocar este método.
+    pub fn microphone(&self, id: &str) -> Result<Capture<'_>> {
+        let device = self.endpoint(id, Flow::Input)?;
+        if !devices::is_microphone(&device)? {
+            return Err(Error::new(
+                E_INVALIDARG,
+                "La entrada no está identificada como micrófono",
+            ));
+        }
+        let event = Handle::event()?;
+        let flags = AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM
+            | AUDCLNT_STREAMFLAGS_EVENTCALLBACK
+            | AUDCLNT_STREAMFLAGS_NOPERSIST;
+        // SAFETY: endpoint de entrada comprobado, modo compartido sin LOOPBACK,
+        // PCM estéreo fijo y handle válido hasta liberar los servicios WASAPI.
+        let (client, reader) = unsafe {
+            let client: IAudioClient = device.Activate(CLSCTX_ALL, None)?;
+            client.Initialize(AUDCLNT_SHAREMODE_SHARED, flags, 400_000, 0, &PCM, None)?;
+            client.SetEventHandle(event.0)?;
+            let reader = client.GetService()?;
+            client.Start()?;
+            (client, reader)
+        };
+        Ok(Capture {
+            _audio: self,
+            reader,
+            client,
+            event,
+            process: None,
         })
     }
 }
@@ -133,32 +168,59 @@ impl Capture<'_> {
     pub fn read_for(
         streams: &mut [Self],
         duration: Duration,
-        mut accept: impl FnMut(usize, Packet<'_>),
+        accept: impl FnMut(usize, Packet<'_>),
     ) -> Result<()> {
+        Self::read_until_change(streams, duration, None, accept).map(|_| ())
+    }
+
+    /// Igual que read_for, pero retorna true si Windows notifica una nueva ruta.
+    /// La señal de cambio tiene prioridad sobre la siguiente entrega de audio.
+    pub fn read_until_change(
+        streams: &mut [Self],
+        duration: Duration,
+        devices: Option<&DeviceEvents<'_>>,
+        mut accept: impl FnMut(usize, Packet<'_>),
+    ) -> Result<bool> {
         let n = streams.len();
-        if !(1..=32).contains(&n) {
+        let offset = usize::from(devices.is_some());
+        let count = offset + streams.iter().filter(|s| s.process.is_some()).count();
+        if n == 0 || count + n > 64 {
             return Err(Error::from(E_INVALIDARG));
         }
         let mut handles = [HANDLE::default(); 64];
+        if let Some(change) = devices {
+            handles[0] = change.handle();
+        }
+        for (i, p) in streams
+            .iter()
+            .filter_map(|s| s.process.as_ref())
+            .enumerate()
+        {
+            handles[offset + i] = p.0;
+        }
         for (i, stream) in streams.iter().enumerate() {
-            handles[i] = stream.process.0;
-            handles[n + i] = stream.event.0;
+            handles[count + i] = stream.event.0;
         }
         let start = Instant::now();
         while let Some(left) = duration.checked_sub(start.elapsed()) {
             let ms = left.as_millis().clamp(1, 1000) as u32;
             // SAFETY: hasta 64 handles válidos, propiedad de los clientes prestados.
-            let i = match unsafe { WaitForMultipleObjects(&handles[..2 * n], false, ms) } {
+            let i = match unsafe { WaitForMultipleObjects(&handles[..count + n], false, ms) } {
                 WAIT_TIMEOUT => continue,
-                WAIT_EVENT(i) if (i as usize) < n => {
+                WAIT_OBJECT_0 if offset == 1 => return Ok(true),
+                WAIT_EVENT(i) if (i as usize) < count => {
                     return Err(Error::new(E_ABORT, "Finalizó la fuente"));
                 }
-                WAIT_EVENT(i) if (i as usize) < 2 * n => i as usize - n,
+                WAIT_EVENT(i) if (i as usize) < count + n => i as usize - count,
                 _ => return Err(Error::from_thread()),
             };
             while start.elapsed() < duration && streams[i].packet(&mut |p| accept(i, p))? {}
         }
-        streams.iter().try_for_each(|s| s.process.ensure_alive())
+        streams
+            .iter()
+            .filter_map(|s| s.process.as_ref())
+            .try_for_each(Handle::ensure_alive)?;
+        Ok(false)
     }
 
     fn packet(&mut self, accept: &mut impl FnMut(Packet<'_>)) -> Result<bool> {

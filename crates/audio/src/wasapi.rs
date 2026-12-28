@@ -21,9 +21,11 @@ use windows::{
 };
 
 mod capture;
+mod devices;
 mod render;
 mod watch;
 pub use capture::{Capture, Packet};
+pub use devices::{DeviceEvents, Endpoint, Flow};
 pub use watch::Watch;
 
 /// Apartamento COM del hilo de audio. No se puede enviar a otro hilo.
