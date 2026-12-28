@@ -154,3 +154,70 @@ impl Drop for OutputProbe<'_> {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{
+        io::{BufRead, BufReader, Read, Write},
+        process::{Command, Stdio},
+    };
+
+    #[test]
+    #[ignore = "Requiere una salida multimedia. Dos procesos abren la misma sesión silenciosa"]
+    fn shared_session() {
+        const KEY: &str = "LUMIQ_SHARED_PROBE";
+        let audio = Audio::new().unwrap();
+        // SAFETY: la salida se abre en el apartamento de Audio. El GUID es
+        // efímero y común solo a estos dos participantes de prueba.
+        let endpoint = unsafe {
+            audio
+                .devices()
+                .unwrap()
+                .GetDefaultAudioEndpoint(eRender, eMultimedia)
+                .unwrap()
+        };
+        if let Ok(value) = std::env::var(KEY) {
+            let id = GUID::from_u128(value.parse().unwrap());
+            let _probe = OutputProbe::open(&audio, endpoint, None, Some(id)).unwrap();
+            println!("LISTO");
+            std::io::stdout().flush().unwrap();
+            let _ = std::io::stdin().read(&mut [0]);
+            return;
+        }
+        // SAFETY: COM inicializado. GetService se libera antes de la salida.
+        let id = unsafe { CoCreateGuid().unwrap() };
+        let probe = OutputProbe::open(&audio, endpoint, None, Some(id)).unwrap();
+        // SAFETY: el cliente activo pertenece a este hilo y admite IAudioSessionControl.
+        let control: IAudioSessionControl = unsafe { probe.client.GetService().unwrap() };
+        let control2: IAudioSessionControl2 = control.cast().unwrap();
+        let mut child = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--ignored",
+                "--exact",
+                "wasapi::render::tests::shared_session",
+                "--nocapture",
+            ])
+            .env(KEY, id.to_u128().to_string())
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut output = BufReader::new(child.stdout.take().unwrap());
+        let mut line = String::new();
+        while !line.contains("LISTO") {
+            line.clear();
+            assert_ne!(output.read_line(&mut line).unwrap(), 0);
+        }
+        let mut pid = 0;
+        // SAFETY: el puntero de salida y la interfaz están vivos durante la llamada.
+        let status = unsafe { (control2.vtable().GetProcessId)(control2.as_raw(), &mut pid) };
+        println!("GetProcessId devolvió 0x{:08X} con dos clientes", status.0);
+        let rejected = single_pid(&control2).is_err() && audio.session(control).is_err();
+        drop(child.stdin.take());
+        std::io::copy(&mut output, &mut std::io::sink()).unwrap();
+        assert!(child.wait().unwrap().success());
+        assert_eq!(status, HRESULT(0x0889000d));
+        assert!(rejected);
+    }
+}

@@ -1,4 +1,4 @@
-//! Integración optativa. Solo usa dos procesos propios y la salida predeterminada.
+//! Integración optativa. Solo usa procesos propios y la salida predeterminada.
 #[path = "../src/spectrum.rs"]
 mod spectrum;
 
@@ -153,7 +153,27 @@ fn windows_sessions() {
     }
     assert!(sa.level().unwrap().muted);
     assert_eq!(sb.level().unwrap(), start[1]);
+    // Un segundo proceso del mismo ejecutable se incorpora al grupo ya silenciado.
+    let late = Helper(
+        Command::new(CLI)
+            .args(["--fuente-interna", "A"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::null())
+            .spawn()
+            .unwrap(),
+    );
+    let sl = wait_session(&audio, &mut watch, late.0.id());
+    assert_eq!(sl.path(), sa.path());
+    assert_ne!(sl.key(), sa.key());
+    let limit = Instant::now() + Duration::from_secs(1);
+    while !sl.level().unwrap().muted && Instant::now() < limit {
+        watch.changed(Duration::from_millis(100)).unwrap();
+    }
+    assert!(sl.level().unwrap().muted);
+    assert_eq!(sb.level().unwrap(), start[1]);
     assert!(adjust.0.wait().unwrap().success());
+    assert_eq!(sl.level().unwrap(), start[0]);
+    drop(late);
     assert_eq!([sa.level().unwrap(), sb.level().unwrap()], start);
     drop(a);
     assert!(
