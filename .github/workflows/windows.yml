@@ -1,0 +1,63 @@
+name: Windows x64
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CARGO_TERM_COLOR: always
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - name: Obtener la revisión
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Preparar Rust estable (MSVC x64)
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy
+          rustup default stable-x86_64-pc-windows-msvc
+          rustc -Vv
+
+      - name: Comprobar formato
+        run: cargo fmt --all -- --check
+
+      - name: Compilar
+        run: cargo build --workspace --locked
+
+      - name: Ejecutar Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Ejecutar pruebas
+        run: cargo test --workspace --locked
+
+      - name: Verificar documentación
+        run: cargo doc --workspace --no-deps --locked
+
+      - name: Verificar e instalar cargo-deny 0.22.3 en el directorio temporal
+        run: |
+          $name = 'cargo-deny-0.22.3-x86_64-pc-windows-msvc.tar.gz'
+          $sha = '244ce1116e926a0c16dec32fffcaac92f6580c14768c8609c3be6861291d724c'
+          $archive = Join-Path $env:RUNNER_TEMP $name
+          $bin = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'deny-tools')
+          Invoke-WebRequest "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/$name" -OutFile $archive
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash -ne $sha) {
+            throw 'Hash incorrecto para cargo-deny'
+          }
+          tar -xzf $archive -C $bin.FullName --strip-components 1
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo extraer cargo-deny' }
+          $bin.FullName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Revisar licencias, avisos, fuentes y dependencias
+        run: cargo deny --locked check
