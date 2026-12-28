@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/audio",
+    "crates/capture",
+    "crates/dsp",
+    "crates/encode",
+    "crates/engine",
+    "crates/ipc",
+    "crates/library",
+    "crates/ui",
+    "crates/updater",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Alemsiano/Lumiq"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
