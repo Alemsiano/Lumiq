@@ -258,3 +258,79 @@ fn windows_process_tree() {
     sender.join().unwrap();
     println!("Captura finalizada. Sin doble asignación ni continuidad después del cierre.");
 }
+
+#[test]
+#[ignore = "Diagnóstico de dos mezclas. Emite un tono en la salida elegida"]
+fn windows_mix_limits() {
+    use lumiq_audio::Level;
+    let _serial = SERIAL.lock().unwrap();
+    let audio = Audio::new().unwrap();
+    let mut watch = audio.subscribe().unwrap();
+    let stop = Arc::new(AtomicBool::new(false));
+    let quit = stop.clone();
+    let output = std::env::var("LUMIQ_TEST_OUTPUT").ok();
+    let sender = std::thread::spawn(move || {
+        Audio::new()
+            .unwrap()
+            .probe_tone_on(output.as_deref(), false, &quit, || {})
+            .unwrap();
+    });
+    let mut source = wait_session(&audio, &mut watch, std::process::id());
+    let start = source.level().unwrap();
+    println!("CAPTURA ACTIVA · Solo la fuente de ensayo. Monitor calculado en memoria.");
+    let mut stream = source.capture_tree().unwrap();
+    let mut reference = 0.0;
+    for (gain, muted) in [
+        (1.0, false),
+        (0.5, false),
+        (0.25, false),
+        (0.0, false),
+        (1.0, true),
+        (1.0, false),
+    ] {
+        let level = Level { gain, muted };
+        source.apply(level).unwrap();
+        let one = std::slice::from_mut(&mut stream);
+        Capture::read_for(one, Duration::from_millis(200), |_, _| {}).unwrap();
+        let mut bin = Window::default();
+        let mut peaks = [0u16; 2];
+        Capture::read_for(one, Duration::from_millis(640), |_, p| {
+            // Dos ramas del mismo paquete una vez recibido. No reenviar
+            // la escucha a la salida ni duplicar lo que reproduce Windows.
+            for (i, branch) in [Level::MUTE, Level::UNITY].into_iter().enumerate() {
+                for sample in p.recording_frames(branch).flatten() {
+                    peaks[i] = peaks[i].max(sample.unsigned_abs());
+                }
+            }
+            bin.add(p);
+        })
+        .unwrap();
+        let r = bin.finish();
+        assert!(r.valid());
+        assert_eq!(level, source.level().unwrap());
+        assert_eq!(peaks[0], 0);
+        if reference == 0.0 {
+            assert!(r.has_reference(0));
+            reference = r.tone[0];
+        }
+        let ratio = r.tone[0] / reference;
+        let inverse = if !muted && gain >= 0.25 {
+            format!("{:.2} dB", db(ratio / f64::from(gain)))
+        } else {
+            "no aplicable".into()
+        };
+        println!(
+            "Sesión {gain:.2} · silencio {muted} · tono relativo {:.2} dB · estimación inversa {inverse} · picos PCM {peaks:?}",
+            db(ratio)
+        );
+        if gain == 1.0 && !muted {
+            assert!(db(ratio).abs() < 1.0 && peaks[1] > 0);
+        }
+    }
+    drop(stream);
+    source.restore().unwrap();
+    assert_eq!(source.level().unwrap(), start);
+    stop.store(true, Ordering::Relaxed);
+    sender.join().unwrap();
+    println!("Captura finalizada. Sesión restaurada.");
+}

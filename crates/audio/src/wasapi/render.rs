@@ -22,10 +22,25 @@ impl Audio {
     /// Emite un tono de diagnóstico suave en una sesión propia durante un máximo de 15 s.
     /// El proceso de prueba puede interrumpirlo al cerrar la tubería de control.
     pub fn probe_tone(&self, high: bool, stop: &AtomicBool, ready: impl FnOnce()) -> Result<()> {
-        // SAFETY: consulta del destino multimedia en el apartamento de Audio.
-        let endpoint = unsafe {
-            self.devices()?
-                .GetDefaultAudioEndpoint(eRender, eMultimedia)?
+        self.probe_tone_on(None, high, stop, ready)
+    }
+
+    /// Selecciona explícitamente una salida para el ensayo de dos mezclas.
+    /// Si se especifica una ruta, nunca se redirige a otra.
+    pub fn probe_tone_on(
+        &self,
+        id: Option<&str>,
+        high: bool,
+        stop: &AtomicBool,
+        ready: impl FnOnce(),
+    ) -> Result<()> {
+        let endpoint = match id {
+            Some(id) => self.endpoint(id, Flow::Output)?,
+            // SAFETY: consulta del destino multimedia en el apartamento de Audio.
+            None => unsafe {
+                self.devices()?
+                    .GetDefaultAudioEndpoint(eRender, eMultimedia)?
+            },
         };
         let mut cycle = [[0i16; 2]; 96];
         for (j, frame) in cycle.iter_mut().enumerate() {
