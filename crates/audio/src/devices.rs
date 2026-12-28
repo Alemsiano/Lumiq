@@ -128,7 +128,99 @@ impl Meter {
     }
 }
 
-pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
+enum Stream<'a> {
+    Mic(Capture<'a>),
+    Silent(Box<lumiq_audio::OutputProbe<'a>>),
+}
+impl<'a> Stream<'a> {
+    fn open(audio: &'a Audio, flow: Flow, id: &str) -> windows::core::Result<Self> {
+        match flow {
+            Flow::Input => {
+                eprintln!("CAPTURA ACTIVA · Micrófono · Solo estadísticas en memoria");
+                audio.microphone(id).map(Self::Mic)
+            }
+            Flow::Output => audio.silent_output(id).map(Box::new).map(Self::Silent),
+        }
+    }
+    fn read(
+        &mut self,
+        slice: Duration,
+        changes: Option<&lumiq_audio::DeviceEvents<'_>>,
+        meter: &mut Meter,
+    ) -> windows::core::Result<bool> {
+        match self {
+            Self::Mic(input) => {
+                Capture::read_until_change(std::slice::from_mut(input), slice, changes, |_, p| {
+                    meter.update(p)
+                })
+            }
+            Self::Silent(output) => {
+                let (frames, changed) = output.pump(slice, changes)?;
+                meter.frames += frames;
+                Ok(changed)
+            }
+        }
+    }
+}
+fn report(flow: Flow, meter: &Meter) -> Result<()> {
+    if flow == Flow::Input {
+        return meter.report();
+    }
+    if meter.frames == 0 {
+        return Err("No se repuso el búfer de salida".into());
+    }
+    println!(
+        "{} cuadros de silencio entregados tras el arranque",
+        meter.frames
+    );
+    Ok(())
+}
+
+pub fn switch_trial(audio: &Audio, first: &str, second: &str) -> Result<()> {
+    let mut devices = inputs(audio)?;
+    devices.extend(audio.endpoints(Flow::Output)?);
+    let get = |id| {
+        devices
+            .iter()
+            .find(|d| d.id == id)
+            .cloned()
+            .ok_or("ID ausente o no apto")
+    };
+    let mut a = get(first)?;
+    let mut b = get(second)?;
+    if first == second || a.flow != b.flow {
+        return Err("Elige dos dispositivos distintos de la misma dirección".into());
+    }
+    let flow = a.flow;
+    a.default = true;
+    b.default = false;
+    let pair = [a, b];
+    let mut route = Route::new(flow, Selection::Latest);
+    let span = if flow == Flow::Input {
+        Duration::from_millis(1600)
+    } else {
+        Duration::from_millis(450)
+    };
+    println!("Disponibilidad simulada · Flujos WASAPI reales");
+    for (label, count, expected) in [("A", 1, first), ("B", 2, second), ("A", 1, first)] {
+        if !route.refresh(&pair[..count]) || route.selected() != Some(expected) {
+            return Err("Cambio de ruta incorrecto".into());
+        }
+        eprintln!("Tramo {label}");
+        let mut meter = Meter::default();
+        let mut stream = Stream::open(audio, flow, route.selected().ok_or("Sin ruta")?)?;
+        stream.read(span, None, &mut meter)?;
+        drop(stream);
+        report(flow, &meter)?;
+        if meter.gaps != 0 || meter.bad_time != 0 {
+            return Err("Discontinuidad o reloj inválido durante el tramo".into());
+        }
+    }
+    println!("Prueba finalizada.");
+    Ok(())
+}
+
+pub fn measure(audio: &Audio, flow: Flow, mode: &str, seconds: &str) -> Result<()> {
     let span = duration(seconds, 60)?;
     let policy = match mode {
         "sistema" => Selection::Default,
@@ -136,7 +228,7 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
         id => Selection::Fixed(id.to_owned()),
     };
     let changes = audio.device_events()?;
-    let mut route = Route::new(Flow::Input, policy);
+    let mut route = Route::new(flow, policy);
     let cancel = Control::install()?;
     let mut stream = None;
     let mut meter = Meter::default();
@@ -146,19 +238,23 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
     let until = Instant::now() + span;
     while Instant::now() < until && !cancel.cancelled() {
         if refresh {
-            let changed = route.refresh(&inputs(audio)?);
+            let active = match flow {
+                Flow::Input => inputs(audio)?,
+                Flow::Output => audio.endpoints(flow)?,
+            };
+            let changed = route.refresh(&active);
             if changed && stream.take().is_some() {
                 if meter.frames > 0 {
-                    meter.report()?;
+                    report(flow, &meter)?;
                 }
                 meter = Meter::default();
             }
             if stream.is_none() {
                 let Some(id) = route.selected() else {
                     if segments == 0 {
-                        return Err("La entrada no está disponible como micrófono".into());
+                        return Err("No hay ningún dispositivo apto para esta ruta".into());
                     }
-                    eprintln!("Entrada ausente. Captura en pausa.");
+                    eprintln!("Dispositivo ausente. Flujo en pausa.");
                     while Instant::now() < until && !cancel.cancelled() {
                         if changes.wait(
                             until
@@ -170,11 +266,8 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
                     }
                     continue;
                 };
-                eprintln!(
-                    "CAPTURA ACTIVA · Micrófono · Solo estadísticas en memoria · Tramo {}",
-                    segments + 1
-                );
-                match audio.microphone(id) {
+                eprintln!("Tramo {}", segments + 1);
+                match Stream::open(audio, flow, id) {
                     Ok(input) => {
                         stream = Some(input);
                         segments += 1;
@@ -193,12 +286,7 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
         let slice = until
             .saturating_duration_since(Instant::now())
             .min(Duration::from_millis(250));
-        match Capture::read_until_change(
-            std::slice::from_mut(input),
-            slice,
-            Some(&changes),
-            |_, p| meter.update(p),
-        ) {
+        match input.read(slice, Some(&changes), &mut meter) {
             Ok(changed) => {
                 refresh = changed;
                 retries = 0;
@@ -206,7 +294,7 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
             Err(e) if transient(&e) && retries < 3 => {
                 drop(stream.take());
                 if meter.frames > 0 {
-                    meter.report()?;
+                    report(flow, &meter)?;
                 }
                 meter = Meter::default();
                 refresh = true;
@@ -218,9 +306,9 @@ pub fn measure(audio: &Audio, mode: &str, seconds: &str) -> Result<()> {
     }
     let stream_open = stream.is_some();
     drop(stream);
-    eprintln!("Captura de micrófono finalizada.");
+    eprintln!("Prueba de dispositivo finalizada.");
     if meter.frames > 0 || segments == 0 || stream_open {
-        meter.report()?;
+        report(flow, &meter)?;
     }
     Ok(())
 }
